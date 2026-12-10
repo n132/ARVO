@@ -11,6 +11,8 @@ from urllib.parse import parse_qs
 import hashlib 
 if NEW_ISSUE_TRACKER:
     META = ARVO / NEW_ISSUE_TRACKER
+UNSUPPORTED = 'UNSUPPORTED'
+SkipFile = DATADIR / "unsupported.txt"
 def metaFilter():
     localIds = getAllLocalIds()[::-1]
     res = []
@@ -132,11 +134,11 @@ def parse_oss_fuzz_report(report_text: bytes,localId: int) -> dict:
         "ubsan": "undefined",
     }
     fuzz_target = extract(r'(?:Fuzz Target|Fuzz target|Fuzz target binary|Fuzzer):\s*(\S+)','NOTFOUND')
-    if len(res['job_type'].split("_"))==2:
-        WARN(f"FAILED to GET sanitizer {localId=} {res['job_type']}")
-        return False
-    else:
-        res['sanitizer'] = sanitizer_map[res['job_type'].split("_")[1]]
+    job_parts = res['job_type'].split("_")
+    if len(job_parts) < 2 or job_parts[1] not in sanitizer_map:
+        WARN(f"Unsupported job type {res['job_type']} {localId=}")
+        return UNSUPPORTED
+    res['sanitizer'] = sanitizer_map[job_parts[1]]
 
     if fuzz_target != 'NOTFOUND':
         res['fuzz_target'] = fuzz_target
@@ -185,11 +187,16 @@ def meta_getIssues(issue_ids):
         lines = f.readlines()
     for line in lines:
         done.append(json.loads(line)['localId'])
+    if SkipFile.exists():
+        done.extend(int(x) for x in SkipFile.read_text().split())
     todo = [x for x in issue_ids if x not in done]
     INFO(f"Added {len(todo)} new issues")
     for x in bar(todo):
         res = meta_getIssue(x)
-        if res:
+        if res == UNSUPPORTED:
+            with open(SkipFile,'a') as f:
+                f.write(f"{x}\n")
+        elif res:
             issues.append(res)
             with open(MetaDataFile,'a') as f:
                 f.write(json.dumps(res) + '\n') 
