@@ -330,7 +330,7 @@ def data_download(localIds = None):
             continue
         if getLanguage(str(localId)) not in ['c','c++']:
             WARN(f"[!] Not C/C++ Issue: {localId=}")
-            to_remove.append(x)
+            to_remove.append(localId)
             continue
         if not silentRun(download_build_artifacts,metadata[localId], metadata[localId]['regressed'], issue_dir): 
             WARN(f"[!] Failed to download the srcmap: {localId=}")
