@@ -144,7 +144,7 @@ def parse_oss_fuzz_report(report_text: bytes,localId: int) -> dict:
         res['project'] = res['job_type'].split("_")[-1]
     return res
 def meta_getIssue(issue_id):
-    url = f'https://issues.oss-fuzz.com/action/issues/{issue_id}/events?currentTrackerId=391'
+    url = f'https://issues.oss-fuzz.com/action/issues/{issue_id}/updates'
     session = requests.Session()
     # Step 1: Get the token from the cookie
     session.get("https://issues.oss-fuzz.com/")
@@ -152,7 +152,9 @@ def meta_getIssue(issue_id):
     headers = {
         'accept': 'application/json, text/plain, */*',
         'accept-language': 'en,zh-CN;q=0.9,zh;q=0.8,ar;q=0.7',
+        'content-type': 'application/json',
         'priority': 'u=1, i',
+        'origin': 'https://issues.oss-fuzz.com',
         'referer': 'https://issues.oss-fuzz.com/',
         'sec-ch-ua': '"Chromium";v="134", "Not:A-Brand";v="24", "Google Chrome";v="134"',
         'sec-ch-ua-mobile': '?0',
@@ -163,7 +165,10 @@ def meta_getIssue(issue_id):
         'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36',
         'X-XSRF-Token': xsrf_token
     }
-    response = session.get(url, headers=headers)
+    response = session.post(url, headers=headers, json=[str(issue_id), None, 500])
+    if not 200 <= response.status_code < 300:
+        WARN(f"Skipping issue {issue_id}: tracker returned HTTP {response.status_code}")
+        return False
     raw_text = response.content
     try:
         res = parse_oss_fuzz_report(raw_text,issue_id)
@@ -188,8 +193,6 @@ def meta_getIssues(issue_ids):
             issues.append(res)
             with open(MetaDataFile,'a') as f:
                 f.write(json.dumps(res) + '\n') 
-        else:
-            WARN(f"Failed to fetch the issue for {x}")
     return todo
 # Parse the job type into parts
 def parse_job_type(job_type):
