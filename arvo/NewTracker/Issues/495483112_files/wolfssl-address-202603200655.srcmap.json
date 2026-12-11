@@ -1,0 +1,42 @@
+{
+  "/src/fuzz-targets": {
+    "type": "git",
+    "url": "https://github.com/wolfssl/oss-fuzz-targets",
+    "rev": "16a031ec7c8c9a7b6d700e187c8aadcf066225dd"
+  },
+  "/src/wycheproof": {
+    "type": "git",
+    "url": "https://github.com/google/wycheproof.git",
+    "rev": "78898104021ebd2cd98820e4112da89b1531d999"
+  },
+  "/src/cryptofuzz": {
+    "type": "git",
+    "url": "https://github.com/MozillaSecurity/cryptofuzz",
+    "rev": "75e52bea13eefd6fee276468a92ae7e47f1f209a"
+  },
+  "/src/wolf-ssl-ssh-fuzzers": {
+    "type": "git",
+    "url": "https://github.com/JacobBarthelmeh/wolf-ssl-ssh-fuzzers",
+    "rev": "afc45e1b2834618f88ecaaa57ddad5b1016b6e60"
+  },
+  "/src/fuzzing-headers": {
+    "type": "git",
+    "url": "https://github.com/JacobBarthelmeh/fuzzing-headers.git",
+    "rev": "ff706742aeb4dac22a5ce3ac976583d94f19ad42"
+  },
+  "/src/wolfssh": {
+    "type": "git",
+    "url": "https://github.com/wolfSSL/wolfssh.git",
+    "rev": "7bbc20ff9100220fe1904f24a16a651e53b32371"
+  },
+  "/src/wolfsm": {
+    "type": "git",
+    "url": "https://github.com/wolfSSL/wolfsm",
+    "rev": "50e88d83b35b639235b6f37c8f10858d4a402fb9"
+  },
+  "/src/wolfssl": {
+    "type": "git",
+    "url": "https://github.com/wolfssl/wolfssl",
+    "rev": "5b9d0a13bf63bda5c5c25cafa6e083d7ac1f0bea"
+  }
+}

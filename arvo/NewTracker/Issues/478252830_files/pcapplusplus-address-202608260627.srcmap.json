@@ -1,0 +1,17 @@
+{
+  "/src/libpcap": {
+    "type": "git",
+    "url": "https://github.com/the-tcpdump-group/libpcap.git",
+    "rev": "7fc0bcd48aee89f0b09fdc1c10346fe55b386a80"
+  },
+  "/src/tcpdump": {
+    "type": "git",
+    "url": "https://github.com/the-tcpdump-group/tcpdump.git",
+    "rev": "e5c06abdcf0f48c20a7955ddadb9cbe1bb331c8a"
+  },
+  "/src/PcapPlusPlus": {
+    "type": "git",
+    "url": "https://github.com/seladb/PcapPlusPlus",
+    "rev": "3efa8b871549eb369a0201ffd8bc2a61fc932d7f"
+  }
+}

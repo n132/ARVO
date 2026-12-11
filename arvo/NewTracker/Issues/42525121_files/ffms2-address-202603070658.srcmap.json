@@ -1,0 +1,12 @@
+{
+  "/src/ffms2": {
+    "type": "git",
+    "url": "https://github.com/FFMS/ffms2",
+    "rev": "adf56fb4c4ea751cd05d914959e9bee1a7776ac0"
+  },
+  "/src/ffmpeg": {
+    "type": "git",
+    "url": "https://github.com/FFmpeg/FFmpeg.git",
+    "rev": "b08d7969c550a804a59511c7b83f2dd8cc0499b8"
+  }
+}

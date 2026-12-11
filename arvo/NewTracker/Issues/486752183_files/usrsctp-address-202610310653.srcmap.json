@@ -1,0 +1,7 @@
+{
+  "/src/usrsctp": {
+    "type": "git",
+    "url": "https://github.com/sctplab/usrsctp",
+    "rev": "c625e21950600460cb5c6075616eb1622df2b06a"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "/src/hdf5": {
+    "type": "git",
+    "url": "https://github.com/HDFGroup/hdf5.git",
+    "rev": "49df1b4e5ca4108d56e80f06321a749da1535268"
+  },
+  "/src/matio": {
+    "type": "git",
+    "url": "https://github.com/tbeu/matio.git",
+    "rev": "711f663b650d587c8578d2033f5ccf7841ef4630"
+  },
+  "/src/zlib": {
+    "type": "git",
+    "url": "https://github.com/madler/zlib.git",
+    "rev": "e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca"
+  }
+}

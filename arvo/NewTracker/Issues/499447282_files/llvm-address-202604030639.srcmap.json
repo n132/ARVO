@@ -1,0 +1,12 @@
+{
+  "/src/ada-fuzzers": {
+    "type": "git",
+    "url": "https://github.com/AdaLogics/ada-fuzzers",
+    "rev": "ef98a914a684692ff1517d42e7e70ee675916b17"
+  },
+  "/src/llvm-project": {
+    "type": "git",
+    "url": "https://github.com/llvm/llvm-project.git",
+    "rev": "df48719df3d0071a37a9d024121776c14fe1e90f"
+  }
+}

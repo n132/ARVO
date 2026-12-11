@@ -1,0 +1,12 @@
+{
+  "/src/capstonenext": {
+    "type": "git",
+    "url": "https://github.com/aquynh/capstone.git",
+    "rev": "2bd076d31932da619b96608b5372fc4faeaac8d4"
+  },
+  "/src/capstonev5": {
+    "type": "git",
+    "url": "https://github.com/aquynh/capstone.git",
+    "rev": "542e5d8e02d6aeb31f40a4e070eee39e8790ba1d"
+  }
+}

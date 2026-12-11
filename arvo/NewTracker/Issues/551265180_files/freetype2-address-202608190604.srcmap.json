@@ -1,0 +1,12 @@
+{
+  "/src/freetype2-testing": {
+    "type": "git",
+    "url": "https://github.com/freetype/freetype2-testing.git",
+    "rev": "db8ae87fead2ede5487e242dd9f5a129ca5e9fd2"
+  },
+  "/src/text-rendering-tests": {
+    "type": "git",
+    "url": "https://github.com/unicode-org/text-rendering-tests.git",
+    "rev": "5823ddb172570f376e4b181688f85a7977866d9f"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/libheif": {
+    "type": "git",
+    "url": "https://github.com/strukturag/libheif.git",
+    "rev": "2f3bb8e48c24ea42a0dbc6fc180f44f0d745d811"
+  }
+}

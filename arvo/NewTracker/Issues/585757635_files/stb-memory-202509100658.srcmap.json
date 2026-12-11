@@ -1,0 +1,7 @@
+{
+  "/src/stb": {
+    "type": "git",
+    "url": "https://github.com/nothings/stb.git",
+    "rev": "fede005abaf93d9d7f3a679d1999b2db341b360f"
+  }
+}

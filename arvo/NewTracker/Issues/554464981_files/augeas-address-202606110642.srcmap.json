@@ -1,0 +1,7 @@
+{
+  "/src/augeas": {
+    "type": "git",
+    "url": "https://github.com/hercules-team/augeas",
+    "rev": "22d715e8d4ad133e2eb085b9b38d1e4a37f911d2"
+  }
+}

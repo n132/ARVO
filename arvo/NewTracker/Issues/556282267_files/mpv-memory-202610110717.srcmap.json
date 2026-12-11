@@ -1,0 +1,22 @@
+{
+  "/src/mpv": {
+    "type": "git",
+    "url": "https://github.com/mpv-player/mpv",
+    "rev": "d94d09581474d6e91d7a0e544b07de4eb8b07a9f"
+  },
+  "/src/mpv/subprojects/libplacebo": {
+    "type": "git",
+    "url": "https://github.com/haasn/libplacebo",
+    "rev": "1dd022687b9ac1dd996855b51433bf770ae76aab"
+  },
+  "/src/mpv/subprojects/libass": {
+    "type": "git",
+    "url": "https://github.com/libass/libass",
+    "rev": "f61db567e6593df3470e91594bcd4ad2d0473aff"
+  },
+  "/src/ffmpeg": {
+    "type": "git",
+    "url": "https://github.com/FFmpeg/FFmpeg",
+    "rev": "b5902e69c71bf556958f9fded99d1bcea2d7298c"
+  }
+}

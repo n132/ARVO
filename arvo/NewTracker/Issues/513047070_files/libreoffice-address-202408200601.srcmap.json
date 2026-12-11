@@ -1,0 +1,7 @@
+{
+  "/src/libreoffice": {
+    "type": "git",
+    "url": "https://git.libreoffice.org/core",
+    "rev": "af6a5ba20f7c69cb2f4818c780db9a60862d06a3"
+  }
+}

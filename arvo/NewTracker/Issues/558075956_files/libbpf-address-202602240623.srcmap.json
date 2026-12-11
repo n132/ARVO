@@ -1,0 +1,7 @@
+{
+  "/src/libbpf": {
+    "type": "git",
+    "url": "https://github.com/libbpf/libbpf",
+    "rev": "6ddc03d4fe0535ac0fb6c8525db31ac88a018ddd"
+  }
+}

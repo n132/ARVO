@@ -1,0 +1,7 @@
+{
+  "/src/ruby": {
+    "type": "git",
+    "url": "https://github.com/ruby/ruby",
+    "rev": "da767cda10a25566e91d7ca6956301c94c8bc7ed"
+  }
+}

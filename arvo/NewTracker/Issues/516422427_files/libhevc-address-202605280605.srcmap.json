@@ -1,0 +1,7 @@
+{
+  "/src/libhevc": {
+    "type": "git",
+    "url": "https://github.com/ittiam-systems/libhevc.git",
+    "rev": "97c1736f2db66bcdca90d6c0eb9ab7b0f5d594d0"
+  }
+}

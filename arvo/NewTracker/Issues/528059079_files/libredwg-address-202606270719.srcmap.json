@@ -1,0 +1,7 @@
+{
+  "/src/libredwg": {
+    "type": "git",
+    "url": "https://github.com/LibreDWG/libredwg",
+    "rev": "66a5d77f05ea922700937105b3e962b9d7754ba3"
+  }
+}

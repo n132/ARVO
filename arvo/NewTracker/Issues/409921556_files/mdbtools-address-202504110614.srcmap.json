@@ -1,0 +1,12 @@
+{
+  "/src/mdbtestdata": {
+    "type": "git",
+    "url": "https://github.com/mdbtools/mdbtestdata",
+    "rev": "5ebf2d685ec628df72f4774b78abee96a866b837"
+  },
+  "/src/mdbtools": {
+    "type": "git",
+    "url": "https://github.com/mdbtools/mdbtools",
+    "rev": "b81b1c92715727c58adda2647ec1f2d61a2566c7"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "/src/cairo": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/cairo/cairo.git",
+    "rev": "dd6262c17e6537fe992f3b17748578093392dac0"
+  },
+  "/src/glib": {
+    "type": "git",
+    "url": "https://gitlab.gnome.org/GNOME/glib",
+    "rev": "6f98b0b8ad9cb7f9be237b4a0dba3833331a8f37"
+  },
+  "/src/freetype2": {
+    "type": "git",
+    "url": "git://git.sv.nongnu.org/freetype/freetype2.git",
+    "rev": "e8c8c6477c78c6fb22d0022ce9e1febee9860051"
+  }
+}

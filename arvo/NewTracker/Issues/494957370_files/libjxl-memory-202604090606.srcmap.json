@@ -1,0 +1,12 @@
+{
+  "/src/seed-corpora": {
+    "type": "git",
+    "url": "https://github.com/libjpeg-turbo/seed-corpora",
+    "rev": "4721f5ca25f51c90719e44facd8fd352f379d3ee"
+  },
+  "/src/libjxl": {
+    "type": "git",
+    "url": "https://github.com/libjxl/libjxl.git",
+    "rev": "7cc4da3a4a3b83e0e5d6bea22e48474f3f8b6fcc"
+  }
+}

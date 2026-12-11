@@ -1,0 +1,7 @@
+{
+  "/src/libavc": {
+    "type": "git",
+    "url": "https://github.com/ittiam-systems/libavc.git",
+    "rev": "4a12cfed87c477a936083773caaae0701a4b6ecc"
+  }
+}

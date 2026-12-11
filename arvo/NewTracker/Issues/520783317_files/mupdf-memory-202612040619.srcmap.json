@@ -1,0 +1,7 @@
+{
+  "/src/mupdf": {
+    "type": "git",
+    "url": "https://github.com/ArtifexSoftware/mupdf.git",
+    "rev": "0aefc5fda2dafeca9b7d3ea9375af65c5777e4fb"
+  }
+}

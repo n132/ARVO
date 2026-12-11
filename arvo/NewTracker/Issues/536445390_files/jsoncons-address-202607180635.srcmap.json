@@ -1,0 +1,7 @@
+{
+  "/src/jsoncons": {
+    "type": "git",
+    "url": "https://github.com/danielaparker/jsoncons",
+    "rev": "ca34f54db425615d004d907ecdd989504da21383"
+  }
+}

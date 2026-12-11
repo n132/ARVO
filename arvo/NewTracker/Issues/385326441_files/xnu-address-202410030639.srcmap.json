@@ -1,0 +1,7 @@
+{
+  "/src/SockFuzzer": {
+    "type": "git",
+    "url": "https://github.com/googleprojectzero/SockFuzzer.git",
+    "rev": "1bf18a775ee886af7cfe1c0fc858b19c09e1352e"
+  }
+}

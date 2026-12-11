@@ -1,0 +1,7 @@
+{
+  "/src/zeek": {
+    "type": "git",
+    "url": "https://github.com/zeek/zeek",
+    "rev": "698d7b094d13354a17cbc968cda7a557f7868479"
+  }
+}

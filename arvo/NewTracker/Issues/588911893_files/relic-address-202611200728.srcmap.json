@@ -1,0 +1,17 @@
+{
+  "/src/cryptofuzz": {
+    "type": "git",
+    "url": "https://github.com/MozillaSecurity/cryptofuzz",
+    "rev": "6f1e4970288ecaf8d2fa34643fb4b19fa0adc626"
+  },
+  "/src/botan": {
+    "type": "git",
+    "url": "https://github.com/randombit/botan.git",
+    "rev": "c06967092edd9baa2b42f89135380912113ae209"
+  },
+  "/src/relic": {
+    "type": "git",
+    "url": "https://github.com/relic-toolkit/relic.git",
+    "rev": "d88f4b86285da0306f124d33578dec11f8d95f4d"
+  }
+}

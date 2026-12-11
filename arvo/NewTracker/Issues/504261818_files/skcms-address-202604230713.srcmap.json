@@ -1,0 +1,7 @@
+{
+  "/src/skcms": {
+    "type": "git",
+    "url": "https://skia.googlesource.com/skcms.git",
+    "rev": "a7a3b15f06355692d86a3b8373c579a521598f4c"
+  }
+}

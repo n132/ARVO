@@ -1,0 +1,12 @@
+{
+  "/src/grok-data": {
+    "type": "git",
+    "url": "https://github.com/GrokImageCompression/grok-test-data.git",
+    "rev": "c5cbc8e1b0dcbd63df6beb7a406f489e955250a5"
+  },
+  "/src/grok": {
+    "type": "git",
+    "url": "https://github.com/GrokImageCompression/grok.git",
+    "rev": "fdc3ce2073e953aef8b5242ecccb0910723ddcf1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "/src/zlib": {
+    "type": "git",
+    "url": "https://github.com/madler/zlib.git",
+    "rev": "e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca"
+  },
+  "/src/harfbuzz": {
+    "type": "git",
+    "url": "https://github.com/harfbuzz/harfbuzz.git",
+    "rev": "d2df3cdcc0836299a163dc0399a6b047d19ac56c"
+  }
+}

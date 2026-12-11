@@ -1,0 +1,7 @@
+{
+  "/src/envoy": {
+    "type": "git",
+    "url": "https://github.com/envoyproxy/envoy.git",
+    "rev": "d80587c1b8f9f0a9780884524b36c42e92a8e214"
+  }
+}

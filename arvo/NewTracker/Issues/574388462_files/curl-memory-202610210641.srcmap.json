@@ -1,0 +1,12 @@
+{
+  "/src/curl_fuzzer": {
+    "type": "git",
+    "url": "https://github.com/curl/curl-fuzzer.git",
+    "rev": "8d7bd3dd9dda7721396bffa34714aac343f75801"
+  },
+  "/src/curl": {
+    "type": "git",
+    "url": "https://github.com/curl/curl.git",
+    "rev": "6e57ed1166075ee53bcd8a37c4bf29fa0a77d46c"
+  }
+}

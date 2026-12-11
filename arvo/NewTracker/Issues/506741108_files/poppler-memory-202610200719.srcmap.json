@@ -1,0 +1,72 @@
+{
+  "/src/libpng": {
+    "type": "git",
+    "url": "https://github.com/glennrp/libpng.git",
+    "rev": "18ea3e9404a09f42d92f952a4c0d1dd3d688182a"
+  },
+  "/src/poppler-test": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/poppler/test.git",
+    "rev": "48b6219b84fc0a708040cb279d51095cc4e1c603"
+  },
+  "/src/zlib": {
+    "type": "git",
+    "url": "https://github.com/madler/zlib.git",
+    "rev": "767c4c947852e143f582c85f14cf573411df1b35"
+  },
+  "/src/harfbuzz": {
+    "type": "git",
+    "url": "https://github.com/harfbuzz/harfbuzz.git",
+    "rev": "22e7463b59d90b639ce92d70d1098a6b0803cc84"
+  },
+  "/src/freetype": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/freetype/freetype.git",
+    "rev": "0eca44e6e819f9e156eee0de2cbbcffd3a59e47b"
+  },
+  "/src/Little-CMS": {
+    "type": "git",
+    "url": "https://github.com/mm2/Little-CMS.git",
+    "rev": "b0f840f0e602549433c45047edaab970edb1d32f"
+  },
+  "/src/pango": {
+    "type": "git",
+    "url": "https://gitlab.gnome.org/GNOME/pango.git",
+    "rev": "8e74c27c113c98664b77272d16b14bbce542c184"
+  },
+  "/src/cairo": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/cairo/cairo.git",
+    "rev": "74755964edef651691d5cd36ff140108298e4e6e"
+  },
+  "/src/openjpeg": {
+    "type": "git",
+    "url": "https://github.com/uclouvain/openjpeg",
+    "rev": "8314119b067c0fc77834731168daaebd379fdb12"
+  },
+  "/src/fontconfig": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/fontconfig/fontconfig.git",
+    "rev": "ebec29cb759cca828c3ffc043033f470e0af8367"
+  },
+  "/src/brotli": {
+    "type": "git",
+    "url": "https://github.com/google/brotli.git",
+    "rev": "86ee1f65f62d6272345dee751d49e7d1f01c2b11"
+  },
+  "/src/qtbase": {
+    "type": "git",
+    "url": "git://code.qt.io/qt/qtbase.git",
+    "rev": "c4620dd7b1ae1e52f2ac2472574523fe74cc33d9"
+  },
+  "/src/poppler-data": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/poppler/poppler-data.git",
+    "rev": "3d16b54346767f2e69c3dcd09d28d762d4a4add5"
+  },
+  "/src/poppler": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/poppler/poppler.git",
+    "rev": "80de22a1779cd5c26f4e678b73d4b66bc1b73836"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "/src/libultrahdr": {
+    "type": "git",
+    "url": "https://github.com/google/libultrahdr.git",
+    "rev": "82b4f6da9f4db25f51a3a40201ab6eb86b6d6bb7"
+  },
+  "/src/highway": {
+    "type": "git",
+    "url": "https://github.com/google/highway.git",
+    "rev": "30770269fa9c35b2168f743e7b9dab1a1c3d180a"
+  },
+  "/src/cgif": {
+    "type": "git",
+    "url": "https://github.com/dloebl/cgif.git",
+    "rev": "f1272ac2b0150e6f699163d70421b0347b72ec8e"
+  },
+  "/src/libimagequant": {
+    "type": "git",
+    "url": "https://github.com/lovell/libimagequant.git",
+    "rev": "4e82d9492db228a7a2057c442f7a6eb40508a0eb"
+  },
+  "/src/libjxl": {
+    "type": "git",
+    "url": "https://github.com/libjxl/libjxl.git",
+    "rev": "c54849c275cfcdc2ec9d451bab22703bf6b4c456"
+  },
+  "/src/libheif": {
+    "type": "git",
+    "url": "https://github.com/strukturag/libheif.git",
+    "rev": "2f6b9627c3a240122f36307a8854f378d8354f03"
+  },
+  "/src/aom": {
+    "type": "git",
+    "url": "https://aomedia.googlesource.com/aom",
+    "rev": "13cbb78a1a9ebb5193ef8fae664a507efb4287e5"
+  },
+  "/src/libtiff": {
+    "type": "git",
+    "url": "https://gitlab.com/libtiff/libtiff.git",
+    "rev": "1b179633dc8729b6ccd7e1ba3758fb995337eb2f"
+  },
+  "/src/libwebp": {
+    "type": "git",
+    "url": "https://chromium.googlesource.com/webm/libwebp",
+    "rev": "baff2c8980970f58e2aa88622c6575bdee2f876a"
+  },
+  "/src/libpng": {
+    "type": "git",
+    "url": "https://github.com/pnggroup/libpng.git",
+    "rev": "92c853c34e41570504baa48b8a8169e53b188324"
+  },
+  "/src/libjpeg-turbo": {
+    "type": "git",
+    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo.git",
+    "rev": "afad69dafa6193d838ed075dc34652e646bf745e"
+  },
+  "/src/lcms": {
+    "type": "git",
+    "url": "https://github.com/mm2/Little-CMS.git",
+    "rev": "bf08465b3d80ae1cee529b0f124637962bd77f76"
+  },
+  "/src/libexif": {
+    "type": "git",
+    "url": "https://github.com/libexif/libexif.git",
+    "rev": "c7e3330358639bed6ceb1c00f9fb74f4c794448e"
+  },
+  "/src/zlib": {
+    "type": "git",
+    "url": "https://github.com/madler/zlib.git",
+    "rev": "f9dd6009be3ed32415edf1e89d1bc38380ecb95d"
+  },
+  "/src/seed-corpora": {
+    "type": "git",
+    "url": "https://github.com/libvips/seed-corpora.git",
+    "rev": "4d14170c78172da46babe9b5bb4158484ef538c9"
+  },
+  "/src/libvips": {
+    "type": "git",
+    "url": "https://github.com/libvips/libvips.git",
+    "rev": "bd61945078a2b6dc959abe06efdd61e7f8a73968"
+  }
+}

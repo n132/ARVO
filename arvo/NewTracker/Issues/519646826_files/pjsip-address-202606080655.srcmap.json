@@ -1,0 +1,7 @@
+{
+  "/src/pjsip": {
+    "type": "git",
+    "url": "https://github.com/pjsip/pjproject",
+    "rev": "d0cbf57aca90f4722194c4e0d94ef0b236bb2489"
+  }
+}

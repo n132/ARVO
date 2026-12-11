@@ -1,0 +1,7 @@
+{
+  "/src/mongoose": {
+    "type": "git",
+    "url": "https://github.com/cesanta/mongoose",
+    "rev": "fdcefb087eff7b13f39578e63b8c9bf5d086de10"
+  }
+}

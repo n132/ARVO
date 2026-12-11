@@ -1,0 +1,62 @@
+{
+  "/src/libpng": {
+    "type": "git",
+    "url": "https://github.com/glennrp/libpng.git",
+    "rev": "b4800bae3379f1abf82359703c28e727b5df4135"
+  },
+  "/src/poppler-test": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/poppler/test.git",
+    "rev": "b85e4d1ce75636b3e727555a9d31da34ad771c1c"
+  },
+  "/src/zlib": {
+    "type": "git",
+    "url": "https://github.com/madler/zlib.git",
+    "rev": "f9dd6009be3ed32415edf1e89d1bc38380ecb95d"
+  },
+  "/src/freetype": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/freetype/freetype.git",
+    "rev": "c0bac4c2d229e5501ed0218ef789cb8ed75b8c52"
+  },
+  "/src/Little-CMS": {
+    "type": "git",
+    "url": "https://github.com/mm2/Little-CMS.git",
+    "rev": "21c582a594fe5279f90c0b93437c398f93bf62b0"
+  },
+  "/src/pango": {
+    "type": "git",
+    "url": "https://gitlab.gnome.org/GNOME/pango.git",
+    "rev": "d0cd499e17cdcfdc3f7a93d0d28a3df3c5f9b10e"
+  },
+  "/src/cairo": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/cairo/cairo.git",
+    "rev": "ab5b9ba7095e149040f88a7ca735e5959fe29fa3"
+  },
+  "/src/openjpeg": {
+    "type": "git",
+    "url": "https://github.com/uclouvain/openjpeg",
+    "rev": "21b70b0d62807e270994f94302e323da4f0d776b"
+  },
+  "/src/fontconfig": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/fontconfig/fontconfig.git",
+    "rev": "9b53fa0c6e8a0a3dced6fc49792da77223f36c04"
+  },
+  "/src/qtbase": {
+    "type": "git",
+    "url": "git://code.qt.io/qt/qtbase.git",
+    "rev": "ebec7df5b64c2e21474b027cb9a9db29f5dba190"
+  },
+  "/src/poppler-data": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/poppler/poppler-data.git",
+    "rev": "3d16b54346767f2e69c3dcd09d28d762d4a4add5"
+  },
+  "/src/poppler": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/poppler/poppler.git",
+    "rev": "81ed6a3899786a8eddd251aed8c0ca8750555a8e"
+  }
+}

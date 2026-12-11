@@ -1,0 +1,7 @@
+{
+  "/src/jq": {
+    "type": "git",
+    "url": "https://github.com/jqlang/jq",
+    "rev": "fb59f1491058d58bdc3e8dd28f1773d1ac690a1f"
+  }
+}

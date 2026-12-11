@@ -1,0 +1,17 @@
+{
+  "/src/gnutls": {
+    "type": "git",
+    "url": "https://gitlab.com/gnutls/gnutls.git",
+    "rev": "6542d6fc9e05a7fd5370da0832dbbc6bbd7a54db"
+  },
+  "/src/nettle": {
+    "type": "git",
+    "url": "https://git.lysator.liu.se/nettle/nettle.git",
+    "rev": "ef717fe1c6dba4e964474aca92ea8e3e94b524c6"
+  },
+  "/src/gnulib": {
+    "type": "git",
+    "url": "git://git.savannah.gnu.org/gnulib.git",
+    "rev": "799538c15ce1b5d0cad9f1c8d73d5ab6d1f32130"
+  }
+}

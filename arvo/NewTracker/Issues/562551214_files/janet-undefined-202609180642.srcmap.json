@@ -1,0 +1,7 @@
+{
+  "/src/janet": {
+    "type": "git",
+    "url": "https://github.com/janet-lang/janet",
+    "rev": "4fc4c8c351aa7062083cd5ce9ffe411f1c3ae64d"
+  }
+}

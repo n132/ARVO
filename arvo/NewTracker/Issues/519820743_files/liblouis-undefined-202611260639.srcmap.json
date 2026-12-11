@@ -1,0 +1,7 @@
+{
+  "/src/liblouis": {
+    "type": "git",
+    "url": "https://github.com/liblouis/liblouis",
+    "rev": "457d5484a631e7c18ad4f57c1256c6496af14dd0"
+  }
+}

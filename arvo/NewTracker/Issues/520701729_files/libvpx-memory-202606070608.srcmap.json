@@ -1,0 +1,7 @@
+{
+  "/src/libvpx": {
+    "type": "git",
+    "url": "https://chromium.googlesource.com/webm/libvpx",
+    "rev": "9794f877a3e380ecd57b735b81fe94ab368f6748"
+  }
+}

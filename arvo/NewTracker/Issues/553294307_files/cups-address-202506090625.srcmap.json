@@ -1,0 +1,12 @@
+{
+  "/src/fuzzing": {
+    "type": "git",
+    "url": "https://github.com/OpenPrinting/fuzzing.git",
+    "rev": "0b2f742ca94fb207b9d1d3a2ab425537ede3e393"
+  },
+  "/src/cups": {
+    "type": "git",
+    "url": "https://github.com/OpenPrinting/cups",
+    "rev": "6e4a2c699948b5454a2c58b72aadb9d25a3b9353"
+  }
+}

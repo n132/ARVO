@@ -1,0 +1,7 @@
+{
+  "/src/librabbitmq": {
+    "type": "git",
+    "url": "https://github.com/alanxz/rabbitmq-c",
+    "rev": "dd04c7e791efe1b8640090dc73c6b5b2a0fe6842"
+  }
+}

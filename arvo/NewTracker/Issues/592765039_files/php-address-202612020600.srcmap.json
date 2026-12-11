@@ -1,0 +1,7 @@
+{
+  "/src/php-src": {
+    "type": "git",
+    "url": "https://github.com/php/php-src.git",
+    "rev": "d393421d02a05d15ad80ba0e0482317648328db2"
+  }
+}

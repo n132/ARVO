@@ -1,0 +1,12 @@
+{
+  "/src/googletest": {
+    "type": "git",
+    "url": "https://github.com/google/googletest",
+    "rev": "9156d4caac880b513264ecbe0aa4746a3fead3d7"
+  },
+  "/src/c-ares": {
+    "type": "git",
+    "url": "https://github.com/c-ares/c-ares.git",
+    "rev": "16c873c2e58325a1872ff85881284357c15c9084"
+  }
+}

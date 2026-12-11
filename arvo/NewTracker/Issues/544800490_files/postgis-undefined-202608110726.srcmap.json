@@ -1,0 +1,7 @@
+{
+  "/src/postgis": {
+    "type": "git",
+    "url": "https://gitea.osgeo.org/postgis/postgis",
+    "rev": "2b660395d68955fff632ec1774d2f04698edb6d2"
+  }
+}

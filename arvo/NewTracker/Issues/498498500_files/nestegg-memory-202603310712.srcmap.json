@@ -1,0 +1,12 @@
+{
+  "/src/libwebm": {
+    "type": "git",
+    "url": "https://github.com/webmproject/libwebm.git",
+    "rev": "5bf12267eea773a32fcf4949de52b0add158a8d5"
+  },
+  "/src/nestegg": {
+    "type": "git",
+    "url": "https://github.com/kinetiknz/nestegg.git",
+    "rev": "83efde4fc25fc72823ea84ad66c4508572f26219"
+  }
+}

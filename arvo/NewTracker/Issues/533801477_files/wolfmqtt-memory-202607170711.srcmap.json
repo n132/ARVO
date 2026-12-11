@@ -1,0 +1,17 @@
+{
+  "/src/fuzzing-headers": {
+    "type": "git",
+    "url": "https://github.com/fuzzamos/fuzzing-headers.git",
+    "rev": "80959c63d899f3265afdde8ce5dac30d5c2ee9f1"
+  },
+  "/src/wolfmqtt": {
+    "type": "git",
+    "url": "https://github.com/wolfSSL/wolfMQTT.git",
+    "rev": "1e17b98b0c2bacbe0bdda9a4765093a341eda3ec"
+  },
+  "/src/wolfssl": {
+    "type": "git",
+    "url": "https://github.com/wolfSSL/wolfssl.git",
+    "rev": "2c5e135bf9b5703759643ece6901a13e555fa056"
+  }
+}

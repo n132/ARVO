@@ -1,0 +1,12 @@
+{
+  "/src/memcached": {
+    "type": "git",
+    "url": "https://github.com/memcached/memcached",
+    "rev": "f1674f0231e5d291db474c4ad297f5f069d32521"
+  },
+  "/src/libevent": {
+    "type": "git",
+    "url": "https://github.com/libevent/libevent.git",
+    "rev": "07893512d44d25392ddad56a511e613ce364b89a"
+  }
+}

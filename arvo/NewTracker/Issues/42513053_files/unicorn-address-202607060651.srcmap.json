@@ -1,0 +1,7 @@
+{
+  "/src/unicorn": {
+    "type": "git",
+    "url": "https://github.com/unicorn-engine/unicorn.git",
+    "rev": "489b4bfec1eaf67d2229ff8af0029ad86b25f65e"
+  }
+}

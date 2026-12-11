@@ -1,0 +1,7 @@
+{
+  "/src/bloaty": {
+    "type": "git",
+    "url": "https://github.com/google/bloaty.git",
+    "rev": "f9437fd68b3aef29f17da50620215bae7f9506b9"
+  }
+}

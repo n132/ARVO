@@ -1,0 +1,7 @@
+{
+  "/src/hoextdown": {
+    "type": "git",
+    "url": "https://github.com/kjdev/hoextdown.git",
+    "rev": "1ef9a71957570c2a65b7daa1b2f693ad87daf385"
+  }
+}

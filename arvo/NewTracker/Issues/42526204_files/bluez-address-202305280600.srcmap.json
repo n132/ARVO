@@ -1,0 +1,22 @@
+{
+  "/src/glib/subprojects/libffi": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/gstreamer/meson-ports/libffi.git",
+    "rev": "339f603ab6b90df65de5d517ae2f692c35a9cd99"
+  },
+  "/src/glib": {
+    "type": "git",
+    "url": "https://github.com/GNOME/glib",
+    "rev": "49971ee2174575acba1360e6907257f6967777a5"
+  },
+  "/src/bluez": {
+    "type": "git",
+    "url": "https://github.com/bluez/bluez",
+    "rev": "7002ecc8914ab1f22e36bd98c4d46eb760edf767"
+  },
+  "/src/ell": {
+    "type": "git",
+    "url": "git://git.kernel.org/pub/scm/libs/ell/ell.git",
+    "rev": "104d49638e3668bcc2935099a59f2ab2caf6b27f"
+  }
+}

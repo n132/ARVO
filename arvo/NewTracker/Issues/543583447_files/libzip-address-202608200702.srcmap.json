@@ -1,0 +1,7 @@
+{
+  "/src/libzip": {
+    "type": "git",
+    "url": "https://github.com/nih-at/libzip.git",
+    "rev": "31eefd70f27d33a442466914f5919c84784eafd8"
+  }
+}

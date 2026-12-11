@@ -1,0 +1,12 @@
+{
+  "/src/open62541_15": {
+    "type": "git",
+    "url": "https://github.com/open62541/open62541.git",
+    "rev": "446be6db3b21da4c61928be5254a553562bc1b1b"
+  },
+  "/src/open62541": {
+    "type": "git",
+    "url": "https://github.com/open62541/open62541.git",
+    "rev": "95533866bb73adc249c98901d57b95a974afd3df"
+  }
+}

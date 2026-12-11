@@ -1,0 +1,7 @@
+{
+  "/src/util-linux": {
+    "type": "git",
+    "url": "https://github.com/util-linux/util-linux",
+    "rev": "eee2e7f2cfb158599609fad8d831105d68a6ed8d"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "/src/libvmdk": {
+    "type": "git",
+    "url": "https://github.com/libyal/libvmdk.git",
+    "rev": "175d3fc0a0b961f362f16e7560a6169d7213e16b"
+  },
+  "/src/libvhdi": {
+    "type": "git",
+    "url": "https://github.com/libyal/libvhdi.git",
+    "rev": "f7b4f4d8ab9a60f17486b9dc33a01a1aee63f242"
+  },
+  "/src/libsmraw": {
+    "type": "git",
+    "url": "https://github.com/libyal/libsmraw.git",
+    "rev": "adfa6b8bc8617226805926180244c774366aad30"
+  },
+  "/src/libqcow": {
+    "type": "git",
+    "url": "https://github.com/libyal/libqcow.git",
+    "rev": "853f8683d554c20dd7ef314b944a139ddd11cd9e"
+  },
+  "/src/libphdi": {
+    "type": "git",
+    "url": "https://github.com/libyal/libphdi.git",
+    "rev": "61e3e1f6b4c5e15ce827b11858ba51f0dba254e3"
+  },
+  "/src/libodraw": {
+    "type": "git",
+    "url": "https://github.com/libyal/libodraw.git",
+    "rev": "67ee410e4e9e82a77fe0427899133dc07df99523"
+  },
+  "/src/libmodi": {
+    "type": "git",
+    "url": "https://github.com/libyal/libmodi.git",
+    "rev": "6a3058165b126710a41e525faea64e480f1dc893"
+  },
+  "/src/libewf": {
+    "type": "git",
+    "url": "https://github.com/libyal/libewf.git",
+    "rev": "b6a11c118a270a85600ef75098c1d54e3e59f82b"
+  },
+  "/src/libvsmbr": {
+    "type": "git",
+    "url": "https://github.com/libyal/libvsmbr.git",
+    "rev": "ec39c3bf9bbb5ab42cf9b0939d1208f6eb256310"
+  },
+  "/src/libvslvm": {
+    "type": "git",
+    "url": "https://github.com/libyal/libvslvm.git",
+    "rev": "dd725bdad6801048595a3ac7193b6a9d408c9966"
+  },
+  "/src/libvshadow": {
+    "type": "git",
+    "url": "https://github.com/libyal/libvshadow.git",
+    "rev": "fa4776f06ec965cde633d3637227562609138c4c"
+  },
+  "/src/libvsgpt": {
+    "type": "git",
+    "url": "https://github.com/libyal/libvsgpt.git",
+    "rev": "313890b08b434f30b04d1f5be70b5db5beb67f01"
+  },
+  "/src/libvsbsdl": {
+    "type": "git",
+    "url": "https://github.com/libyal/libvsbsdl.git",
+    "rev": "0ae223c773cf8df3b4b41c8b4a49ef25612c3948"
+  },
+  "/src/libvsapm": {
+    "type": "git",
+    "url": "https://github.com/libyal/libvsapm.git",
+    "rev": "65ef39e2fde372031931dd2b7d3c30f8a2f5d015"
+  },
+  "/src/libluksde": {
+    "type": "git",
+    "url": "https://github.com/libyal/libluksde.git",
+    "rev": "71eea42752723fde346bbbe42c4130bf07cfb997"
+  },
+  "/src/libfvde": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfvde.git",
+    "rev": "5551263d228178105b10ce1aa56df1456f409491"
+  },
+  "/src/libbde": {
+    "type": "git",
+    "url": "https://github.com/libyal/libbde.git",
+    "rev": "4343f149fd37dbae30a832fac5571a97f471d579"
+  },
+  "/src/libfsxfs": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfsxfs.git",
+    "rev": "0c709590ef36261314514c197e3a9ec5236a7731"
+  },
+  "/src/libfsntfs": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfsntfs.git",
+    "rev": "faaa031d0f779578559d5c025c9583d103702bcc"
+  },
+  "/src/libfshfs": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfshfs.git",
+    "rev": "b4092f6744c88e6080c0bf2ee13e0ea0e5537983"
+  },
+  "/src/libfsfat": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfsfat.git",
+    "rev": "6bafe8b95e5566e254b27b52fb494b0f586c092b"
+  },
+  "/src/libfsext": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfsext.git",
+    "rev": "ab792094d0480483b5d2b31ee062ae57b6cb87ad"
+  },
+  "/src/libfsapfs": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfsapfs.git",
+    "rev": "782a81b737ebda214226d61586d27bd80d47ad3c"
+  },
+  "/src/libwrc": {
+    "type": "git",
+    "url": "https://github.com/libyal/libwrc.git",
+    "rev": "ebc9fd4f6109d8871c0aac9f7fd40870c107fea2"
+  },
+  "/src/libwtcdb": {
+    "type": "git",
+    "url": "https://github.com/libyal/libwtcdb.git",
+    "rev": "bbb43a26d9965b2d13d169f73bb92d4fd19b9bcb"
+  },
+  "/src/libscca": {
+    "type": "git",
+    "url": "https://github.com/libyal/libscca.git",
+    "rev": "61dc2c8ebe77291c3202649280ccc6c7412bc982"
+  },
+  "/src/libregf": {
+    "type": "git",
+    "url": "https://github.com/libyal/libregf.git",
+    "rev": "0755d25366fa6cb2c4a44836d5b77b4f75f0c57e"
+  },
+  "/src/libpff": {
+    "type": "git",
+    "url": "https://github.com/libyal/libpff.git",
+    "rev": "d233208f12ebbaeef0b0a9196e010d0ccca93caa"
+  },
+  "/src/libolecf": {
+    "type": "git",
+    "url": "https://github.com/libyal/libolecf.git",
+    "rev": "f864b2ba9392b20656ccb926ae93a3109e452e69"
+  },
+  "/src/libnk2": {
+    "type": "git",
+    "url": "https://github.com/libyal/libnk2.git",
+    "rev": "0bb550bb93178439e9b99dca8720f33090506f16"
+  },
+  "/src/libmsiecf": {
+    "type": "git",
+    "url": "https://github.com/libyal/libmsiecf.git",
+    "rev": "0dc5b052a8bded0b79667c24dc10ebdf90ea5747"
+  },
+  "/src/libmdmp": {
+    "type": "git",
+    "url": "https://github.com/libyal/libmdmp.git",
+    "rev": "1b2e1f41cee4a6207c984b36ef1cc76c89c934d1"
+  },
+  "/src/liblnk": {
+    "type": "git",
+    "url": "https://github.com/libyal/liblnk.git",
+    "rev": "e3d18f104bf9b02fe9ccb2a06b5c6a39e1b67ec9"
+  },
+  "/src/libexe": {
+    "type": "git",
+    "url": "https://github.com/libyal/libexe.git",
+    "rev": "ec8e59bce0cd2f46ab3cc720836ef1e218b4a706"
+  },
+  "/src/libevtx": {
+    "type": "git",
+    "url": "https://github.com/libyal/libevtx.git",
+    "rev": "b9b261fb3efe88e1f2d0dfec5a8e1fa9301c1070"
+  },
+  "/src/libevt": {
+    "type": "git",
+    "url": "https://github.com/libyal/libevt.git",
+    "rev": "4c2743c850a96df50832afe214eb0797b388d430"
+  },
+  "/src/libesedb": {
+    "type": "git",
+    "url": "https://github.com/libyal/libesedb.git",
+    "rev": "bd12fbe75d31005a4180688f0b49400445b321fb"
+  },
+  "/src/libcreg": {
+    "type": "git",
+    "url": "https://github.com/libyal/libcreg.git",
+    "rev": "ea9dee6c19b87a868beb95739e9e7f28ead9c6a0"
+  },
+  "/src/libagdb": {
+    "type": "git",
+    "url": "https://github.com/libyal/libagdb.git",
+    "rev": "2859755182308c164701f8f8b5688442cb460a8f"
+  },
+  "/src/libuna": {
+    "type": "git",
+    "url": "https://github.com/libyal/libuna.git",
+    "rev": "d6ca1cab454e72cfa8ea0e6bd665a7304885ed42"
+  },
+  "/src/libhmac": {
+    "type": "git",
+    "url": "https://github.com/libyal/libhmac.git",
+    "rev": "167583c634001300459ada719cc4e287cd96d063"
+  },
+  "/src/libfwsi": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfwsi.git",
+    "rev": "8543242ee9893daae2dde95d3f4716603323dd00"
+  },
+  "/src/libfwps": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfwps.git",
+    "rev": "4798bd0c448c9b7f833d51a7835d9d5b2f20c8f9"
+  },
+  "/src/libfwnt": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfwnt.git",
+    "rev": "674714f6353f36110ea3af27230a1b5648869529"
+  },
+  "/src/libfwevt": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfwevt.git",
+    "rev": "e38ebf3f2e0736e85bd8ca167a545b6579b1151f"
+  },
+  "/src/libfusn": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfusn.git",
+    "rev": "f8b8f5a5f365734871cac34c98f9c904d9f91f47"
+  },
+  "/src/libftxf": {
+    "type": "git",
+    "url": "https://github.com/libyal/libftxf.git",
+    "rev": "8ef0472babf7308a1cc59dad1a915ea278087284"
+  },
+  "/src/libfplist": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfplist.git",
+    "rev": "bdb2c5e5bffcde9c332d89c7b5afa77372328c24"
+  },
+  "/src/libfmos": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfmos.git",
+    "rev": "f3539acf619943bac576fda88533205e2a24ef7a"
+  },
+  "/src/libfmapi": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfmapi.git",
+    "rev": "9bf74096f25088bf19e40f80db44286a94ec6e9a"
+  },
+  "/src/libfcrypto": {
+    "type": "git",
+    "url": "https://github.com/libyal/libfcrypto.git",
+    "rev": "40e7f54ef31f30fe4b6080cabbb5f1eb4f16c1dd"
+  },
+  "/src/libcaes": {
+    "type": "git",
+    "url": "https://github.com/libyal/libcaes.git",
+    "rev": "42e3c5e16ba20e542e896467f4581d022131dbf1"
+  }
+}

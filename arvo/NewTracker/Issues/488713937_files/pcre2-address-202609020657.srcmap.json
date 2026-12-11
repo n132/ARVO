@@ -1,0 +1,7 @@
+{
+  "/src/pcre2": {
+    "type": "git",
+    "url": "https://github.com/PCRE2Project/pcre2",
+    "rev": "e19e76ad8e5bbdf8a22b69e0f408692329e1e516"
+  }
+}

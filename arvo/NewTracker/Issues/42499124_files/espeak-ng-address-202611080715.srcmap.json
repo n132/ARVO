@@ -1,0 +1,7 @@
+{
+  "/src/espeak-ng": {
+    "type": "git",
+    "url": "https://github.com/espeak-ng/espeak-ng",
+    "rev": "f0fb11a8e1308d56a981e640db09678a2c43848c"
+  }
+}

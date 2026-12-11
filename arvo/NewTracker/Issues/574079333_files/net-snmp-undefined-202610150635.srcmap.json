@@ -1,0 +1,7 @@
+{
+  "/src/net-snmp": {
+    "type": "git",
+    "url": "https://github.com/net-snmp/net-snmp",
+    "rev": "6f07130f37376d7ee9ebd5081858921cb73dc444"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "/src/testdir": {
+    "type": "git",
+    "url": "https://github.com/ligurio/lunapark",
+    "rev": "944f8913f7f86449ebcb0cc85c83c99224d14695"
+  },
+  "/src/testdir/corpus_dir": {
+    "type": "git",
+    "url": "https://github.com/ligurio/lunapark-corpus",
+    "rev": "94d4eb72285297747574ef63e78a1011a89d8622"
+  }
+}

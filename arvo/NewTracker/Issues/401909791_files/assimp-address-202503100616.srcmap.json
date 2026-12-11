@@ -1,0 +1,7 @@
+{
+  "/src/assimp": {
+    "type": "git",
+    "url": "https://github.com/assimp/assimp.git",
+    "rev": "45898eee559371859ad0df20d229f78e2b01b83e"
+  }
+}

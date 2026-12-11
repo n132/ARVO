@@ -1,0 +1,22 @@
+{
+  "/src/gstreamer": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer.git",
+    "rev": "2692a909130b5775b862003d9d32f28ae2e327e9"
+  },
+  "/src/theora": {
+    "type": "git",
+    "url": "https://gitlab.xiph.org/xiph/theora.git",
+    "rev": "3ae2669a3d53fd0a564657d1253debdf77e2a241"
+  },
+  "/src/ogg": {
+    "type": "git",
+    "url": "https://gitlab.xiph.org/xiph/ogg.git",
+    "rev": "06a5e0262cdc28aa4ae6797627a783b5010440f0"
+  },
+  "/src/vorbis": {
+    "type": "git",
+    "url": "https://gitlab.xiph.org/xiph/vorbis.git",
+    "rev": "68a7fc2246e734f1a311b06083fc1249551c4412"
+  }
+}

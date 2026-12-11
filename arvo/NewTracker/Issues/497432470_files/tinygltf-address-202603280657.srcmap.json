@@ -1,0 +1,7 @@
+{
+  "/src/tinygltf": {
+    "type": "git",
+    "url": "https://github.com/syoyo/tinygltf.git",
+    "rev": "9422613562011c27a70da187a1071026e33ecb05"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/wasm3": {
+    "type": "git",
+    "url": "https://github.com/wasm3/wasm3",
+    "rev": "8aeb973c2dc48ff995123dfc012ffa488f0e85b0"
+  }
+}

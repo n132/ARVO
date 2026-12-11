@@ -1,0 +1,32 @@
+{
+  "/src/openssl40": {
+    "type": "git",
+    "url": "https://github.com/openssl/openssl.git",
+    "rev": "727d7cd40655cd09f4054748c573692f3ebafc9e"
+  },
+  "/src/openssl36": {
+    "type": "git",
+    "url": "https://github.com/openssl/openssl.git",
+    "rev": "2c613007a056229c39c1b25ee37e6792ab056934"
+  },
+  "/src/openssl35": {
+    "type": "git",
+    "url": "https://github.com/openssl/openssl.git",
+    "rev": "1c4271b6e5b81f52f9d1af02cbe7f47826cc6fb5"
+  },
+  "/src/openssl34": {
+    "type": "git",
+    "url": "https://github.com/openssl/openssl.git",
+    "rev": "889512f2c73d38e9552ce5dfe265eedf605124d7"
+  },
+  "/src/openssl30": {
+    "type": "git",
+    "url": "https://github.com/openssl/openssl.git",
+    "rev": "6864581ff313019daa18dc8b5ed400329c28caf6"
+  },
+  "/src/openssl": {
+    "type": "git",
+    "url": "https://github.com/openssl/openssl.git",
+    "rev": "c3fa1250b5cff20554e5be9aa6346e665edfc2bc"
+  }
+}

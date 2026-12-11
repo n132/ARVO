@@ -1,0 +1,12 @@
+{
+  "/src/MapServer": {
+    "type": "git",
+    "url": "https://github.com/MapServer/MapServer",
+    "rev": "a8ae991083942f156fbcc1ed1b5cefdf72612ba2"
+  },
+  "/src/gdal": {
+    "type": "git",
+    "url": "https://github.com/OSGeo/gdal",
+    "rev": "b5c50c55f5ab530c6946fc5df3d7e88a0b5fc3fe"
+  }
+}

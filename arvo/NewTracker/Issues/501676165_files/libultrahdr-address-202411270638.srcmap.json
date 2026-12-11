@@ -1,0 +1,7 @@
+{
+  "/src/libultrahdr": {
+    "type": "git",
+    "url": "https://github.com/google/libultrahdr.git",
+    "rev": "cff53d31267fd8396ecf6bf03f212fc8387f5672"
+  }
+}

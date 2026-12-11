@@ -1,0 +1,12 @@
+{
+  "/src/nDPI": {
+    "type": "git",
+    "url": "https://github.com/ntop/nDPI.git",
+    "rev": "7787711585577bc4a7efd34d445fdcfeb2ad54e8"
+  },
+  "/src/ntopng": {
+    "type": "git",
+    "url": "https://github.com/ntop/ntopng.git",
+    "rev": "c99f24a0650108c8b2982742303e26fc5279efab"
+  }
+}

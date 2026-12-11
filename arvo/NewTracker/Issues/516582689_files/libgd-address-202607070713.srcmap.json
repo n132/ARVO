@@ -1,0 +1,7 @@
+{
+  "/src/libgd": {
+    "type": "git",
+    "url": "https://github.com/libgd/libgd",
+    "rev": "2dcefc1d7e69177ea91a5dd364ba7fb0ff1cbc63"
+  }
+}

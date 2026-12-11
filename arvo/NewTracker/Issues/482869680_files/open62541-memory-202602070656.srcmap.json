@@ -1,0 +1,7 @@
+{
+  "/src/open62541": {
+    "type": "git",
+    "url": "https://github.com/open62541/open62541.git",
+    "rev": "de95fcc1c6a0a6d783d8bbada348ca5c61f68ce9"
+  }
+}

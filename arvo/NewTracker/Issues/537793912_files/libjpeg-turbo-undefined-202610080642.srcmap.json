@@ -1,0 +1,22 @@
+{
+  "/src/libjpeg-turbo.3.0.x": {
+    "type": "git",
+    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+    "rev": "76b7feab363d547e06151c8a8aa0ca72ade0594a"
+  },
+  "/src/libjpeg-turbo.main": {
+    "type": "git",
+    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+    "rev": "43ea809765004508d8da72ebe562cf570c6a62b2"
+  },
+  "/src/libjpeg-turbo.3.1.x": {
+    "type": "git",
+    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+    "rev": "d5724843ea0d00e3148bf4844a9997613eff6f0e"
+  },
+  "/src/fuzz": {
+    "type": "git",
+    "url": "https://github.com/libjpeg-turbo/fuzz",
+    "rev": "23907272e88eda39feafb07202152d2cf6d08e3e"
+  }
+}

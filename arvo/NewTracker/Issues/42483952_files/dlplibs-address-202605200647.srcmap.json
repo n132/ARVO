@@ -1,0 +1,82 @@
+{
+  "/src/libqxp": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libqxp",
+    "rev": "23b638e9ffc8b42784e478bb467571f088b8b16e"
+  },
+  "/src/libetonyek": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libetonyek",
+    "rev": "c3ac91b8cf6cdb83b777b480c6c000b9542f3add"
+  },
+  "/src/libabw": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libabw",
+    "rev": "6ad72753cf22aa4cffdc6bb7b9082c90b4ed0502"
+  },
+  "/src/libe-book": {
+    "type": "git",
+    "url": "git://git.code.sf.net/p/libebook/code",
+    "rev": "edc7a50a06f56992fe21a80afb4f20fbdc5654ed"
+  },
+  "/src/libmwaw": {
+    "type": "git",
+    "url": "git://git.code.sf.net/p/libmwaw/libmwaw",
+    "rev": "52d8f90963eaf485d615be712027294e7248e0ad"
+  },
+  "/src/libwps": {
+    "type": "git",
+    "url": "git://git.code.sf.net/p/libwps/code",
+    "rev": "9090893d4dea8d924cbb5c4da52bd89928718454"
+  },
+  "/src/libstaroffice": {
+    "type": "git",
+    "url": "https://github.com/fosnola/libstaroffice",
+    "rev": "023010b670b96521cbf742a786fb70a8ebce7489"
+  },
+  "/src/libwpg": {
+    "type": "git",
+    "url": "git://git.code.sf.net/p/libwpg/code",
+    "rev": "982c77da697b967ffed07fb01206698e7fd679d4"
+  },
+  "/src/libwpd": {
+    "type": "git",
+    "url": "git://git.code.sf.net/p/libwpd/code",
+    "rev": "91de0fb5350ec0760b144c1d36f07947152d5cd9"
+  },
+  "/src/libfreehand": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libfreehand",
+    "rev": "7b1ce656d937bd021e9ad963b9a679ca02b02020"
+  },
+  "/src/libpagemaker": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libpagemaker",
+    "rev": "01b940868cbafbf6791b651245c41474903be5ce"
+  },
+  "/src/libzmf": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libzmf",
+    "rev": "dfc1e8a70a5ee1b35c9e98edb9687fff97eb6012"
+  },
+  "/src/libvisio": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libvisio",
+    "rev": "7954bc5b74edb41146a31ba00e67f63894faa9e9"
+  },
+  "/src/libcdr": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libcdr",
+    "rev": "b7cb97bca6f095247bb0b1bd46e6976bf80e950a"
+  },
+  "/src/libmspub": {
+    "type": "git",
+    "url": "git://gerrit.libreoffice.org/libmspub",
+    "rev": "9781991ca5dcf1d13016615e2fc1730cf7e22750"
+  },
+  "/src/librevenge": {
+    "type": "git",
+    "url": "git://git.code.sf.net/p/libwpd/librevenge",
+    "rev": "885c8c416c59fe849aabafe67759482f998508e0"
+  }
+}

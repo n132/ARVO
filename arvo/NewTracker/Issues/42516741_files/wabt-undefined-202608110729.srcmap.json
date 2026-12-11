@@ -1,0 +1,7 @@
+{
+  "/src/wabt": {
+    "type": "git",
+    "url": "https://github.com/WebAssembly/wabt",
+    "rev": "9dfd98d113408b7ad95336d1395f04fbd60f8997"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/readstat": {
+    "type": "git",
+    "url": "https://github.com/WizardMac/ReadStat",
+    "rev": "ccf24a68c8072afe260e108eda70e471696c3250"
+  }
+}

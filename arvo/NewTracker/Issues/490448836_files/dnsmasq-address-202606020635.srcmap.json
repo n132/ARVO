@@ -1,0 +1,7 @@
+{
+  "/src/dnsmasq": {
+    "type": "git",
+    "url": "git://thekelleys.org.uk/dnsmasq.git",
+    "rev": "4bf46ceb377506d2df8543a0604ba699d8f8287a"
+  }
+}

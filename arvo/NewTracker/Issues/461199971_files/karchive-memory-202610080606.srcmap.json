@@ -1,0 +1,37 @@
+{
+  "/src/xz": {
+    "type": "git",
+    "url": "https://github.com/tukaani-project/xz.git",
+    "rev": "3b1efb04d17c3a9ef7f473d73af13f1531428ffe"
+  },
+  "/src/zlib": {
+    "type": "git",
+    "url": "https://github.com/madler/zlib.git",
+    "rev": "767c4c947852e143f582c85f14cf573411df1b35"
+  },
+  "/src/zstd": {
+    "type": "git",
+    "url": "https://github.com/facebook/zstd.git",
+    "rev": "49cf51799ea051457f57243527aa2058f999f005"
+  },
+  "/src/extra-cmake-modules": {
+    "type": "git",
+    "url": "https://invent.kde.org/frameworks/extra-cmake-modules.git",
+    "rev": "33221cbe1e91486564c677964fdded13fc17c9ab"
+  },
+  "/src/openssl": {
+    "type": "git",
+    "url": "https://github.com/openssl/openssl.git",
+    "rev": "41eecc7c7cd4069b1b29bca49b9d97825c6bf648"
+  },
+  "/src/qtbase": {
+    "type": "git",
+    "url": "git://code.qt.io/qt/qtbase.git",
+    "rev": "8295380702b4902256341e15ee58dd809f65fd5e"
+  },
+  "/src/karchive": {
+    "type": "git",
+    "url": "https://invent.kde.org/frameworks/karchive.git",
+    "rev": "79f4374ea15629c91996d220f62f7ff8432f7b76"
+  }
+}

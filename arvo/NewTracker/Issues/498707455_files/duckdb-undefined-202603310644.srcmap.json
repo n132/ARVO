@@ -1,0 +1,7 @@
+{
+  "/src/duckdb": {
+    "type": "git",
+    "url": "https://github.com/duckdb/duckdb",
+    "rev": "7f943f0565cdd3528a6638f592ce35a928e2b0d9"
+  }
+}

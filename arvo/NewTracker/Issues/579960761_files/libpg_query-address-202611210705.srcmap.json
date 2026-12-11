@@ -1,0 +1,7 @@
+{
+  "/src/libpg_query": {
+    "type": "git",
+    "url": "https://github.com/pganalyze/libpg_query",
+    "rev": "7663e07d699a60da6e82c9c8e23497f77718aac6"
+  }
+}

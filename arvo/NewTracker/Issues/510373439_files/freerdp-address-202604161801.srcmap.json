@@ -1,0 +1,7 @@
+{
+  "/src/FreeRDP": {
+    "type": "git",
+    "url": "https://github.com/FreeRDP/FreeRDP.git",
+    "rev": "d0418739c27fe95b0d38fc6aa2e3cb22b7ac1cee"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/libraw": {
+    "type": "git",
+    "url": "https://github.com/libraw/libraw",
+    "rev": "3bed3037ad873cd7b2eeb6bf6ea5f2cbca84b99e"
+  }
+}

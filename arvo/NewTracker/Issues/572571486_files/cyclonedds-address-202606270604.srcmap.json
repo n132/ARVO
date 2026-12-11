@@ -1,0 +1,7 @@
+{
+  "/src/cyclonedds": {
+    "type": "git",
+    "url": "https://github.com/eclipse-cyclonedds/cyclonedds",
+    "rev": "4e75c7b70449d648d0ecfbc7d738b9cdeaea6432"
+  }
+}

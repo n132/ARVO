@@ -1,0 +1,7 @@
+{
+  "/src/gstreamer": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer.git",
+    "rev": "1f45778f606f82dad014ad18591f506609b36a3b"
+  }
+}

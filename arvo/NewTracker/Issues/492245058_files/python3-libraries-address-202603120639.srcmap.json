@@ -1,0 +1,12 @@
+{
+  "/src/library-fuzzers": {
+    "type": "git",
+    "url": "https://github.com/python/library-fuzzers.git",
+    "rev": "eb273d591de78ec90629d2500fdbc33d47e32033"
+  },
+  "/src/cpython": {
+    "type": "git",
+    "url": "https://github.com/python/cpython.git",
+    "rev": "d19de375a204c74ab5f3a28ec42335bae139033d"
+  }
+}

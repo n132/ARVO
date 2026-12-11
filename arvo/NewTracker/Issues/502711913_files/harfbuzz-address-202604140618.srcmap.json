@@ -1,0 +1,7 @@
+{
+  "/src/harfbuzz": {
+    "type": "git",
+    "url": "https://github.com/harfbuzz/harfbuzz.git",
+    "rev": "2ae3d0891983f3fd0bf0a516dfd4a7f8e261a2bb"
+  }
+}

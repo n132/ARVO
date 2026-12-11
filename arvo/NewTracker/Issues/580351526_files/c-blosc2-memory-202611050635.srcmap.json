@@ -1,0 +1,7 @@
+{
+  "/src/c-blosc2": {
+    "type": "git",
+    "url": "https://github.com/Blosc/c-blosc2.git",
+    "rev": "4846e27fe07b38b42eddf88a68b33ffb25782faf"
+  }
+}

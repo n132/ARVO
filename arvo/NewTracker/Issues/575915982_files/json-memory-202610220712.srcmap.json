@@ -1,0 +1,7 @@
+{
+  "/src/json": {
+    "type": "git",
+    "url": "https://github.com/nlohmann/json.git",
+    "rev": "2dc1e548563823ff103a383894b735c51963db76"
+  }
+}

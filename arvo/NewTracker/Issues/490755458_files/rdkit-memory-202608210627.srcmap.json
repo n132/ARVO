@@ -1,0 +1,12 @@
+{
+  "/src/rdkit": {
+    "type": "git",
+    "url": "https://github.com/rdkit/rdkit.git",
+    "rev": "b421f19c9f564d0cb66148c4e614c59abadf5413"
+  },
+  "/src/eigen": {
+    "type": "git",
+    "url": "https://gitlab.com/libeigen/eigen",
+    "rev": "b1f4d24c8ac50005731677b2bd346add1923c39a"
+  }
+}

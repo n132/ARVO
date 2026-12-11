@@ -1,0 +1,7 @@
+{
+  "/src/ogre": {
+    "type": "git",
+    "url": "https://github.com/OGRECave/ogre",
+    "rev": "4b066d6e8f340bc92f935a6d2161872413e4a460"
+  }
+}

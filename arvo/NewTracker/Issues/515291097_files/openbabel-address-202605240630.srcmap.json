@@ -1,0 +1,7 @@
+{
+  "/src/openbabel": {
+    "type": "git",
+    "url": "https://github.com/openbabel/openbabel.git",
+    "rev": "aed10bc0d7f9976770c346b286703a25ed49fda0"
+  }
+}

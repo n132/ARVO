@@ -1,0 +1,7 @@
+{
+  "/src/open5gs": {
+    "type": "git",
+    "url": "https://github.com/open5gs/open5gs.git",
+    "rev": "94136b13df5138431299f96168b156b3273cdfa4"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/coturn": {
+    "type": "git",
+    "url": "https://github.com/coturn/coturn",
+    "rev": "c1518d5f2a42a026d18574f3b2b233e50074e6b1"
+  }
+}

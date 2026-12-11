@@ -1,0 +1,7 @@
+{
+  "/src/tdengine": {
+    "type": "git",
+    "url": "https://github.com/taosdata/TDengine",
+    "rev": "db2217cff940f90a830e70117b3f9b1a0ef5f3b1"
+  }
+}

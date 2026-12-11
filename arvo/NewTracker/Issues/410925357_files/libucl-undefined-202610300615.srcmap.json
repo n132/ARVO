@@ -1,0 +1,7 @@
+{
+  "/src/libucl": {
+    "type": "git",
+    "url": "https://github.com/vstakhov/libucl",
+    "rev": "192b102044621aa87727ff5b00468a0e90c9aba1"
+  }
+}

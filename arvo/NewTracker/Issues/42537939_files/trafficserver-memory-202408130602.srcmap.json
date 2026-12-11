@@ -1,0 +1,7 @@
+{
+  "/src/trafficserver": {
+    "type": "git",
+    "url": "https://github.com/apache/trafficserver.git",
+    "rev": "204ddea04c9e5b388059004671b9c4c6c3110a48"
+  }
+}

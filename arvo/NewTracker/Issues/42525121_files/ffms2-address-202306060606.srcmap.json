@@ -1,0 +1,7 @@
+{
+  "/src/ffms2": {
+    "type": "git",
+    "url": "https://github.com/FFMS/ffms2",
+    "rev": "cf7c4b250d5e60b7c7ddaae20f362e365bc33f30"
+  }
+}

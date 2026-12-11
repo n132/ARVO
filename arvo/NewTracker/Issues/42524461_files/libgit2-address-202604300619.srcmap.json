@@ -1,0 +1,7 @@
+{
+  "/src/libgit2": {
+    "type": "git",
+    "url": "https://github.com/libgit2/libgit2",
+    "rev": "249b9d6aad0b8f84f62586349dd14575db40bd25"
+  }
+}

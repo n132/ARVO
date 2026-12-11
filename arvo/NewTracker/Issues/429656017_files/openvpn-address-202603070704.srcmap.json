@@ -1,0 +1,12 @@
+{
+  "/src/openvpn": {
+    "type": "git",
+    "url": "https://github.com/OpenVPN/openvpn",
+    "rev": "5f7b1c548b69e0ba0c54bfb63c94243c4ffaea97"
+  },
+  "/src/boringssl": {
+    "type": "git",
+    "url": "https://github.com/google/boringssl.git",
+    "rev": "30cd935189c9a7d45ad789e038fc6506d1b7a0bd"
+  }
+}

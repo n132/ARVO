@@ -1,0 +1,7 @@
+{
+  "/src/hunspell": {
+    "type": "git",
+    "url": "https://github.com/hunspell/hunspell.git",
+    "rev": "3522bd6eacf06df256bcc49c28c4511965cf204d"
+  }
+}

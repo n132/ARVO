@@ -1,0 +1,7 @@
+{
+  "/src/opensc": {
+    "type": "git",
+    "url": "https://github.com/OpenSC/OpenSC",
+    "rev": "95ae550858fc0a808e4f6d6d3c6007cc9f15cc11"
+  }
+}

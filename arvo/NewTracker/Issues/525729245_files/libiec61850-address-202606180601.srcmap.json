@@ -1,0 +1,7 @@
+{
+  "/src/libiec61850": {
+    "type": "git",
+    "url": "https://github.com/mz-automation/libiec61850",
+    "rev": "a13961110b8238d2d8ea577c1fb7592ba3017ad8"
+  }
+}

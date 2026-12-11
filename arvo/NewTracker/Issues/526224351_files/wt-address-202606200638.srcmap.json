@@ -1,0 +1,7 @@
+{
+  "/src/wt": {
+    "type": "git",
+    "url": "https://github.com/emweb/wt.git",
+    "rev": "2379295442b60a75f20abc6955b11f07d431881c"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/libigl": {
+    "type": "git",
+    "url": "https://github.com/libigl/libigl",
+    "rev": "989049ca7197f8cce2b7ea6f33cbe17019db0d74"
+  }
+}

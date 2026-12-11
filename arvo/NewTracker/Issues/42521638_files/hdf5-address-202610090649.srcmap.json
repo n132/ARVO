@@ -1,0 +1,7 @@
+{
+  "/src/hdf5": {
+    "type": "git",
+    "url": "https://github.com/HDFGroup/hdf5",
+    "rev": "5933130b610c7bd6e66fe93c2798b97e3f3188c8"
+  }
+}

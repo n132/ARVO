@@ -1,0 +1,7 @@
+{
+  "/src/libssh2": {
+    "type": "git",
+    "url": "https://github.com/libssh2/libssh2.git",
+    "rev": "3a8baf3b8193c237b7ad90242cf62455a5e42296"
+  }
+}

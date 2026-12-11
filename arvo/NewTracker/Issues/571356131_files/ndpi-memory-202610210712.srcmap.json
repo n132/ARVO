@@ -1,0 +1,7 @@
+{
+  "/src/ndpi": {
+    "type": "git",
+    "url": "https://github.com/ntop/nDPI.git",
+    "rev": "2b8c2989f8c36f94a639057aeebd4fc71d841928"
+  }
+}

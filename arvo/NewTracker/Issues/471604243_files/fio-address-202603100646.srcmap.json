@@ -1,0 +1,7 @@
+{
+  "/src/fio": {
+    "type": "git",
+    "url": "https://github.com/axboe/fio.git",
+    "rev": "fa23c09bfefb2b9c960d179ad67d356fbc29179f"
+  }
+}

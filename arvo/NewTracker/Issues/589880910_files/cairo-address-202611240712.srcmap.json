@@ -1,0 +1,7 @@
+{
+  "/src/cairo": {
+    "type": "git",
+    "url": "https://gitlab.freedesktop.org/cairo/cairo.git",
+    "rev": "07adef44b00a9765e9bdb92c4e6f3772debc83c2"
+  }
+}

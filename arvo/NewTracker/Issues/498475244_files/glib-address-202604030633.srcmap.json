@@ -1,0 +1,12 @@
+{
+  "/src/glib": {
+    "type": "git",
+    "url": "https://gitlab.gnome.org/GNOME/glib",
+    "rev": "5821ef69f2e351b965226ef9d0d9c74742d44d83"
+  },
+  "/src/zlib": {
+    "type": "git",
+    "url": "https://github.com/madler/zlib.git",
+    "rev": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf"
+  }
+}

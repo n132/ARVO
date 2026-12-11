@@ -1,0 +1,7 @@
+{
+  "/src/libcoap": {
+    "type": "git",
+    "url": "https://github.com/obgm/libcoap.git",
+    "rev": "24d146d55327507b2107941a134795c9a7be13ef"
+  }
+}

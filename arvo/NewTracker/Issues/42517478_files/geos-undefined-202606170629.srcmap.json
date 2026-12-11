@@ -1,0 +1,7 @@
+{
+  "/src/geos": {
+    "type": "git",
+    "url": "https://git.osgeo.org/gitea/geos/geos.git",
+    "rev": "69b6dad8aa171142b2e0d4342b578232f40cd9a4"
+  }
+}

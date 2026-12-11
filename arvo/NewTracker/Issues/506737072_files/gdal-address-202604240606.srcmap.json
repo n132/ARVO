@@ -1,0 +1,7 @@
+{
+  "/src/gdal": {
+    "type": "git",
+    "url": "https://github.com/OSGeo/gdal",
+    "rev": "037fa9ed04e730e676bf4f36ea04b649f58685f4"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/quantlib": {
+    "type": "git",
+    "url": "https://github.com/lballabio/QuantLib.git",
+    "rev": "ab984dd7328fbca531262ea0afffd33faeaacdc9"
+  }
+}

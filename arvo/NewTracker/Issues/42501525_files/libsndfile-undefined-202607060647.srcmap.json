@@ -1,0 +1,7 @@
+{
+  "/src/libsndfile": {
+    "type": "git",
+    "url": "https://github.com/libsndfile/libsndfile.git",
+    "rev": "90ef19af9218f1c8c8f88f5a6a2e9ebb6859dc71"
+  }
+}

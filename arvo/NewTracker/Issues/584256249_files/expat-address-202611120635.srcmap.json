@@ -1,0 +1,7 @@
+{
+  "/src/expat": {
+    "type": "git",
+    "url": "https://github.com/libexpat/libexpat",
+    "rev": "9421bdd458a0620a3fdab5ee821e890412b42445"
+  }
+}

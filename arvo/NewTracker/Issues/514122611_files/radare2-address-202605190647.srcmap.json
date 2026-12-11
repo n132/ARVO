@@ -1,0 +1,12 @@
+{
+  "/src/radare2-fuzz": {
+    "type": "git",
+    "url": "https://github.com/radareorg/radare2-fuzz",
+    "rev": "4b554a7da6749cbae43750aa5ec8fe5e051fabb1"
+  },
+  "/src/radare2": {
+    "type": "git",
+    "url": "https://github.com/radareorg/radare2",
+    "rev": "8531124e232e55538cdb51d979aaa2cbc4ee6407"
+  }
+}

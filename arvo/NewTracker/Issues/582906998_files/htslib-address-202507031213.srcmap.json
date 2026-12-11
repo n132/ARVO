@@ -1,0 +1,7 @@
+{
+  "/src/htslib": {
+    "type": "git",
+    "url": "https://github.com/samtools/htslib.git",
+    "rev": "6a399ca07a0d6bb435676c68689ba361d592ebc9"
+  }
+}

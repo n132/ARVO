@@ -1,0 +1,7 @@
+{
+  "/src/inchi": {
+    "type": "git",
+    "url": "https://github.com/IUPAC-InChI/InChI",
+    "rev": "97349a5586af902e402a464ee63f82d5f30d8f87"
+  }
+}

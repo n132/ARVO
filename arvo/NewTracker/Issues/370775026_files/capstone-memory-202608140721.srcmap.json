@@ -1,0 +1,12 @@
+{
+  "/src/capstonenext": {
+    "type": "git",
+    "url": "https://github.com/capstone-engine/capstone.git",
+    "rev": "251c5bb4bc9bb92973e738ae3c5f4ef86f103356"
+  },
+  "/src/capstonev5": {
+    "type": "git",
+    "url": "https://github.com/capstone-engine/capstone.git",
+    "rev": "cc6f8e0767738fc51c12eda6492d420e5db2c7a2"
+  }
+}

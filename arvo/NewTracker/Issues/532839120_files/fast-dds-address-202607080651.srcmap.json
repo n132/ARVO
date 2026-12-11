@@ -1,0 +1,27 @@
+{
+  "/src/Fast-DDS": {
+    "type": "git",
+    "url": "https://github.com/eProsima/Fast-DDS.git",
+    "rev": "ec4558b92439a8599b72145dd05f2bda81367a4b"
+  },
+  "/src/foonathan_memory_vendor": {
+    "type": "git",
+    "url": "https://github.com/eProsima/foonathan_memory_vendor.git",
+    "rev": "347cb67581e51273a612780eb256a3c134c10bae"
+  },
+  "/src/Fast-CDR": {
+    "type": "git",
+    "url": "https://github.com/eProsima/Fast-CDR.git",
+    "rev": "db7e730cb98c0b6299e32a2b79b7d6319a0f439b"
+  },
+  "/src/asio": {
+    "type": "git",
+    "url": "https://github.com/chriskohlhoff/asio/",
+    "rev": "b84e6c16b2ea907dbad94206b7510d85aafc0b42"
+  },
+  "/src/tinyxml2": {
+    "type": "git",
+    "url": "https://github.com/leethomason/tinyxml2",
+    "rev": "8224e427b655b83dae5e2298f1e6919523a78737"
+  }
+}

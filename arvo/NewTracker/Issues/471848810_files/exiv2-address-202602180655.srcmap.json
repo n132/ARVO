@@ -1,0 +1,7 @@
+{
+  "/src/exiv2": {
+    "type": "git",
+    "url": "https://github.com/Exiv2/exiv2",
+    "rev": "677e4cfab85b4de11124a8439b9ca2810045c2ea"
+  }
+}

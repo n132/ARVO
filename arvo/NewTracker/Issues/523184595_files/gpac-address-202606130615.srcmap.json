@@ -1,0 +1,7 @@
+{
+  "/src/gpac": {
+    "type": "git",
+    "url": "https://github.com/gpac/gpac",
+    "rev": "7ee24256a42bc8f4e117907ae77df6a095befb2c"
+  }
+}

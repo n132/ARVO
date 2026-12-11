@@ -1,0 +1,12 @@
+{
+  "/src/augeas": {
+    "type": "git",
+    "url": "https://github.com/hercules-team/augeas",
+    "rev": "9c52a0b258f77394c9ade6c032e00b49bd01f949"
+  },
+  "/src/afl": {
+    "type": "git",
+    "url": "https://github.com/google/AFL.git",
+    "rev": "8da80951dd7eeeb3e3b5a3bcd36c485045f40274"
+  }
+}

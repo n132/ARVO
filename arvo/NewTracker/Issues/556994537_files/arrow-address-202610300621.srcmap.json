@@ -1,0 +1,7 @@
+{
+  "/src/arrow": {
+    "type": "git",
+    "url": "https://github.com/apache/arrow.git",
+    "rev": "9b9fad6810850c3b884e14617356500143ef4aeb"
+  }
+}

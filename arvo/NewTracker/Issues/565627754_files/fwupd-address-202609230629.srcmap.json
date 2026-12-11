@@ -1,0 +1,7 @@
+{
+  "/src/fwupd": {
+    "type": "git",
+    "url": "https://github.com/fwupd/fwupd.git",
+    "rev": "4013b893ac2e4043ce7ab5e43d8b2d20034a766b"
+  }
+}

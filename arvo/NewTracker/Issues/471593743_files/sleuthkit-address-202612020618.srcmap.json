@@ -1,0 +1,7 @@
+{
+  "/src/sleuthkit": {
+    "type": "git",
+    "url": "https://github.com/sleuthkit/sleuthkit",
+    "rev": "38df5e7cb1e66d8ae663780f22b4026a051a8a4b"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/sentencepiece": {
+    "type": "git",
+    "url": "https://github.com/google/sentencepiece.git",
+    "rev": "eb3ba49278fd10e5ae7b1d71c87f50e5a842f541"
+  }
+}

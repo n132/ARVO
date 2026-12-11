@@ -1,0 +1,7 @@
+{
+  "/src/freeradius-server": {
+    "type": "git",
+    "url": "https://github.com/FreeRADIUS/freeradius-server.git",
+    "rev": "0ea00e6d2b52fd409952c9019e92cd02396f7c62"
+  }
+}

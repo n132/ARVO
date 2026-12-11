@@ -1,0 +1,12 @@
+{
+  "/src/VTest2": {
+    "type": "git",
+    "url": "https://code.vinyl-cache.org/vtest/VTest2",
+    "rev": "bb9d7dd020b03825c799dd8009ae2cce66aec2b2"
+  },
+  "/src/haproxy": {
+    "type": "git",
+    "url": "https://github.com/haproxy/haproxy",
+    "rev": "7f6999b76495965c7ae44d45b0c18caa8d98da56"
+  }
+}

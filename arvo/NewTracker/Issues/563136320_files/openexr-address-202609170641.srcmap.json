@@ -1,0 +1,7 @@
+{
+  "/src/openexr": {
+    "type": "git",
+    "url": "https://github.com/AcademySoftwareFoundation/openexr",
+    "rev": "d2b07b19423a9c595644956f199f0f4168e8c5cd"
+  }
+}

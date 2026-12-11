@@ -1,0 +1,12 @@
+{
+  "/src/gpsd": {
+    "type": "git",
+    "url": "https://gitlab.com/gpsd/gpsd",
+    "rev": "a9266948f59b3785ad93bb28f487f0308ed03cfe"
+  },
+  "/src/ada-fuzzers": {
+    "type": "git",
+    "url": "https://github.com/adalogics/ada-fuzzers",
+    "rev": "87026e03ca7404dd3fa7f1b3f7726b917daa743e"
+  }
+}

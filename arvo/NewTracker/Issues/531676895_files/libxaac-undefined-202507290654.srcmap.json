@@ -1,0 +1,7 @@
+{
+  "/src/libxaac": {
+    "type": "git",
+    "url": "https://github.com/ittiam-systems/libxaac.git",
+    "rev": "3dfa708b6e57ff81cb016cfc1cf3c6e508184405"
+  }
+}

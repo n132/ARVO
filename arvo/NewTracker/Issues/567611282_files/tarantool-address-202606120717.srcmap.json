@@ -1,0 +1,12 @@
+{
+  "/src/tarantool/test/static": {
+    "type": "git",
+    "url": "https://github.com/ligurio/tarantool-corpus",
+    "rev": "5af112fb59e25d3b3ae369ad6a493ae4b5c12e50"
+  },
+  "/src/tarantool": {
+    "type": "git",
+    "url": "https://github.com/tarantool/tarantool",
+    "rev": "c679fad72328070e9d94426077b8cc45c390e313"
+  }
+}

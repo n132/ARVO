@@ -1,0 +1,7 @@
+{
+  "/src/opencv": {
+    "type": "git",
+    "url": "https://github.com/opencv/opencv.git",
+    "rev": "689d514885ec124956ae113dc38dd45bc045747b"
+  }
+}

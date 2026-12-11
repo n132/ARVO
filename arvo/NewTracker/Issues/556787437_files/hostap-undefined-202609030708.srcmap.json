@@ -1,0 +1,7 @@
+{
+  "/src/hostap": {
+    "type": "git",
+    "url": "https://w1.fi/hostap.git",
+    "rev": "bb8074b505daedab8ea6a0d2cbf50454cbe2cb3b"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/selinux": {
+    "type": "git",
+    "url": "https://github.com/SELinuxProject/selinux",
+    "rev": "92af7f1b61db6e2ac8a956b12ce9dc410728cc06"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "/src/spirv-tools": {
+    "type": "git",
+    "url": "https://github.com/KhronosGroup/SPIRV-Tools.git",
+    "rev": "f3f1169512c713d979a7aa1bc0c6c0fd89f0a85f"
+  }
+}

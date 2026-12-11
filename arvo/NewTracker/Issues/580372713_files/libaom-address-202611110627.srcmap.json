@@ -1,0 +1,7 @@
+{
+  "/src/aom": {
+    "type": "git",
+    "url": "https://aomedia.googlesource.com/aom",
+    "rev": "8a1038536cde81c548341145f40d6dfddc3077d6"
+  }
+}

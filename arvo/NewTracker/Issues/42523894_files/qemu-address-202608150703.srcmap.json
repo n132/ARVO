@@ -1,0 +1,7 @@
+{
+  "/src/qemu": {
+    "type": "git",
+    "url": "https://git.qemu.org/git/qemu.git",
+    "rev": "af06b5df2610fe5de6c02d17c17bced9e9f0d47d"
+  }
+}
