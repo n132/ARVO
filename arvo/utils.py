@@ -190,7 +190,7 @@ def getProjectYaml(localId,tag='vul'):
         return False
     proj_dir, tmp_dir = pof
     # Get the Dockerfile
-    porjymal = proj_dir/"project.yaml"
+    porjymal = proj_dir / "project.yaml"
     if not porjymal.exists():
         return leaveRet(False,tmp_dir)
     with open(porjymal) as f:
@@ -199,7 +199,8 @@ def getProjectYaml(localId,tag='vul'):
 def getLanguage(localId):
     # Fast Path
     project_name = getPname(localId,False)
-    if project_name in PLanguage.keys(): return PLanguage[project_name]
+    if project_name in PLanguage.keys():
+        return PLanguage[project_name]
     # Slow Path
     porjymal = getProjectYaml(localId)
     if porjymal== False:
@@ -278,6 +279,7 @@ def getPname(localId,srcmapCheck=True):
     with open(srcmap[1]) as f:
         info2 = json.load(f)
     except_name = "/src/" + pname
+
     if (except_name in info1) and (except_name in info2) and (info1[except_name]!=info2[except_name]):
         return pname
     else:
