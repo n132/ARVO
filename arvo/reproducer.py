@@ -517,7 +517,7 @@ def verify(localId,save_img=False):
     case_path = None
     try:
         case_path = downloadPoc(issue,case_dir,"crash_case")
-    except:
+    except Exception:
         pass
     if not case_path or not case_path.exists():
         issue_record(issue['project'],localId,f"Fail to Download the Reproducer")

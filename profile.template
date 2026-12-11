@@ -15,6 +15,8 @@ UserName            = 'root'
 
 
 # Config
+# These apply to containers (docker run/create), not to image builds:
+# buildx has no per-step limit.
 DOCKER_MEMORY_LIMIT = None  # Set to "20g" for a 20 GiB limit per container
 DOCKER_CPU_LIMIT = None  # Set to 4 or 1.5 CPUs per container
 ARVO_DIR            = f'/src/ARVO/arvo' # Path of ARVO
