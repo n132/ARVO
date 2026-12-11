@@ -231,7 +231,10 @@ storage_client = None
 def download_build_artifacts(metadata, url, outdir):
     global storage_client
     if storage_client is None:
-        storage_client = storage.Client()
+        try:
+            storage_client = storage.Client()
+        except Exception:
+            storage_client = storage.Client.create_anonymous_client()
     bucket_map = {
         "libfuzzer_address_i386": "clusterfuzz-builds-i386",
         "libfuzzer_memory_i386": "clusterfuzz-builds-i386",
@@ -335,7 +338,13 @@ def data_download(localIds = None):
         if 'regressed' not in metadata[localId] or 'verified_fixed' not in metadata[localId] or \
             metadata[localId]['verified_fixed'] == 'NO_FIX':
             continue
-        if getLanguage(str(localId)) not in ['c','c++']:
+        language = PLanguage.get(metadata[localId].get('project'))
+        if language is None:
+            language = getLanguage(str(localId))
+        if not language:
+            WARN(f"[!] Undetermined language, skipping: {localId=}")
+            continue
+        if language not in ['c','c++']:
             WARN(f"[!] Not C/C++ Issue: {localId=}")
             to_remove.append(localId)
             continue
