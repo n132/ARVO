@@ -529,7 +529,7 @@ def _false_positive(localId,force_reset = False):
         fuzz_target = getFuzzer(localId,x)
         if fuzz_target == None: 
             return _leaveRet(None,f"[FAILED] {localId=} {x} can't find the fuzz target")
-        cmd = ['docker','run','--rm','--privileged']
+        cmd = docker_container_command("run", "--rm", "--privileged")
         args = ['-e', ASAN_OPTIONS, '-e',UBSAN_OPTIONS, '-e', MSAN_OPTIONS,
                 "-v",f"{poc}:/tmp/poc", '-v',f"{str(fuzz_target.parent)}:/out",
             f"gcr.io/oss-fuzz-base/base-runner", "timeout", "180",
@@ -542,7 +542,7 @@ def _false_positive(localId,force_reset = False):
             with open(LogDir/f"{localId}_{tag}.log",'rb') as f:
                 if_warn = b"WARNING: using the deprecated call style " in f.read()
             if if_warn:
-                    cmd = ['docker','run','--rm','--privileged']
+                    cmd = docker_container_command("run", "--rm", "--privileged")
                     args = ['-e', ASAN_OPTIONS, '-e',UBSAN_OPTIONS, '-e', MSAN_OPTIONS,
                             "-v",f"{poc}:/tmp/poc", '-v',f"{str(fuzz_target.parent)}:/out",
                         f"gcr.io/oss-fuzz-base/base-runner", "timeout", "180",

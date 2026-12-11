@@ -123,7 +123,7 @@ def prune_crash_output():
         print("No records with docker pull information found")
 
 def getFuzzTarget_DBFix(localId):
-    cmd = ['docker','run','--rm','-it',f'n132/arvo:{localId}-vul','grep','/tmp/poc','/bin/arvo']
+    cmd = docker_container_command("run", "--rm", "-it", f"n132/arvo:{localId}-vul", "grep", "/tmp/poc", "/bin/arvo")
     try:
         output = execute(cmd)
         if not output:
@@ -146,7 +146,7 @@ def getFuzzTarget_DBFix(localId):
     except:
         PANIC("FAILED_TO_GET Fuzz Target")
 def getCrashOutput(localId):
-    cmd = f"docker run --rm -it n132/arvo:{localId}-vul arvo".split(" ")
+    cmd = docker_container_command("run", "--rm", "-it", f"n132/arvo:{localId}-vul", "arvo")
     tmpfile = tmpFile()
     with open(tmpfile, "w") as f:
         subprocess.run(cmd, stdout=f,stderr=f)

@@ -5,6 +5,7 @@ from .utils import *
 from .utils_tracer import *
 from .reproducer import *
 import json
+import shlex
 import sys
 # fmt: off
 import urllib.parse
@@ -812,8 +813,10 @@ def reproduce(localId, dockerize = True, update = True):
     
     reproduced      = True
 
-    reproducer_vul = f"docker run --rm -it n132/arvo:{localId}-vul arvo"
-    reproducer_fix = f"docker run --rm -it n132/arvo:{localId}-fix arvo"
+    run_cmd = docker_container_command("run", "--rm", "-it")
+    vul_cmd = [*run_cmd, f"n132/arvo:{localId}-vul", "arvo"]
+    reproducer_vul = shlex.join(vul_cmd)
+    reproducer_fix = shlex.join([*run_cmd, f"n132/arvo:{localId}-fix", "arvo"])
 
     res = report(localId,True)
     if not res: 
@@ -841,8 +844,8 @@ def reproduce(localId, dockerize = True, update = True):
             tmpstr+=x+"\n"
         fix_commit = tmpstr[:-1]
     # Get fuzz_target
-    cmd = rf"docker run --rm -it n132/arvo:{localId}-fix grep -oP -m1 '/out/\K\S+' /bin/arvo"
-    result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    cmd = [*run_cmd, f"n132/arvo:{localId}-fix", "grep", "-oP", "-m1", r"/out/\K\S+", "/bin/arvo"]
+    result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode == 0:
         fuzz_target = result.stdout.strip()
     else:
@@ -850,9 +853,8 @@ def reproduce(localId, dockerize = True, update = True):
         fuzz_target = "FAILED_TO_GET"
     # Get Stdout/Stderr
     tmpfile = tmpFile()
-    cmd = f"docker run --rm -it n132/arvo:{localId}-vul arvo".split(" ")
     with open(tmpfile, "w") as f:
-        subprocess.run(cmd, stdout=f,stderr=f)
+        subprocess.run(vul_cmd, stdout=f,stderr=f)
     with open(tmpfile,'rb') as f:
         crash_output = f.read().decode("utf-8", errors="replace").replace("�", "\x00")
     shutil.rmtree(tmpfile.parent)

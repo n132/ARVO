@@ -4,6 +4,7 @@ from .utils_core import *
 from .utils_git import *
 from .dev import *
 import collections
+import shlex
 BuildData = collections.namedtuple(
     'BuildData', ['project_name', 'engine', 'sanitizer', 'architecture'])
 from . import utils_ctx 
@@ -388,9 +389,9 @@ def saveCommand(fpath,image,issue):
     fuzz_target = getFuzzer(localId, OSS_OUT / str(localId)).name
     
     # For local
-    tmp = ["docker","run","--rm","--privileged"] + envs + ["-t",image] +[f"/out/{fuzz_target}","/tmp/poc"]
+    tmp = docker_container_command("run", "--rm", "--privileged") + envs + ["-t",image] +[f"/out/{fuzz_target}","/tmp/poc"]
     with open(fpath,'w') as f:
-        f.write(" ".join(tmp)+"\n")
+        f.write(shlex.join(tmp)+"\n")
     
     if (fpath.parent/"arvo").exists(): return True
     

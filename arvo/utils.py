@@ -725,7 +725,7 @@ def pocResultChecker(returnCode, logfile, args, recursive_call=False):
         return False # Crashes
 
 def fuzzerExecution(args, log_tag, recursive_call = False):
-    cmd = ['docker','run','--rm','--privileged']
+    cmd = docker_container_command("run", "--rm", "--privileged")
     cmd.extend(args)
     if DEBUG:
         if not recursive_call:

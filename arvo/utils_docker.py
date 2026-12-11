@@ -1,6 +1,7 @@
 import re
 import subprocess
 from .utils_exec import *
+from . import _profile
 from ._profile import DEBUG
 from .utils_log import *
 class DfTool():
@@ -123,8 +124,18 @@ class DfTool():
         return res, linenum
 
 # Docker Options
+def docker_container_command(action, *args):
+    options = []
+    memory = getattr(_profile, "DOCKER_MEMORY_LIMIT", None)
+    if memory:
+        options.append(f"--memory={memory}")
+    cpus = getattr(_profile, "DOCKER_CPU_LIMIT", None)
+    if cpus is not None:
+        options.append(f"--cpus={cpus}")
+    return ["docker", action, *options, *args]
+
 def docker_create(name,img):
-    cmd = ['docker','create','--name',name,img]
+    cmd = docker_container_command("create", "--name", name, img)
     INFO(f"[+] Docker Create: {name} <- {img}")
     return check_call(cmd)
 
@@ -149,12 +160,10 @@ def docker_login():
     return res.returncode
 
 def docker_run(args,rm=True,logFile=None):
+    cmd = docker_container_command("run")
     if rm:
-        cmd = ['docker','run','--rm','--privileged']
-    else:
-        cmd = ['docker','run','--privileged']
-
-
+        cmd.append("--rm")
+    cmd.append("--privileged")
     cmd.extend(args)
     INFO("[+] Docker Run: \n"+" ".join(cmd))
     if logFile:
@@ -215,7 +224,18 @@ def docker_save(img_name,output_name):
         cmd = ['docker','save',"-o", output_name , img_name]
         return check_call(cmd,stdout=f,stderr=f)
 def docker_build(args,logFile=None):
-    cmd = ['docker','build']
+    cmd = ["docker", "build"]
+    limit = getattr(_profile, "DOCKER_MEMORY_LIMIT", None)
+    if limit:
+        # BuildKit uses --resource. The legacy builder uses --memory.
+        help_text = subprocess.run(cmd + ["--help"], stdout=subprocess.PIPE, text=True).stdout
+        if "--resource " in help_text:
+            cmd.extend(["--resource", f"memory={limit}"])
+        elif "--memory " in help_text:
+            cmd.append(f"--memory={limit}")
+        else:
+            FAIL("This Docker builder needs per-step memory limit support to use DOCKER_MEMORY_LIMIT.")
+            return False
     cmd.extend(args)
     INFO("[+] Docker Build: \n"+" ".join(cmd))
     if logFile:
