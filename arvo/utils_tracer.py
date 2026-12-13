@@ -89,7 +89,7 @@ def customSrcmap(srcmap,pname,commit):
     not_changed_components = []
     for x in sm0:
         if x in sm1:
-            if sm0[x] == sm0[x]:
+            if sm0[x] == sm1[x]:
                 not_changed_components.append(x)
     idx = 1 if len(list(sm1.keys())) >= len(list(sm0.keys())) else 0
     chosen_srcmap = srcmap[idx].name
