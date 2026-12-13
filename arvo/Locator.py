@@ -56,7 +56,7 @@ def _check_buid_prompt(s):
     SUCCESS(f"commit: {s}")
     INFO("*"*0x20)
 def harnessCandidates(pname,since,until):
-    # OSS-Fuzz revs in (since,until] with a distinct projects/<pname> tree, newest first.
+    # OSS-Fuzz revs in (since,until] touching projects/<pname>, newest first.
     # The harness that builds a commit can postdate it, so a date lookup cannot find it.
     repo = Path(DB_MAP().get("https://github.com/google/oss-fuzz.git",""))
     if not (repo / ".git").exists():
@@ -66,16 +66,7 @@ def harnessCandidates(pname,since,until):
                    '--',f'projects/{pname}'],repo)
     if not out:
         return []
-    seen, res = set(), []
-    for rev in out.decode().split():
-        tree = execute(['git','rev-parse',f'{rev}:projects/{pname}'],repo,mute_log=True)
-        if not tree:
-            continue
-        tree = tree.decode()
-        if tree not in seen:
-            seen.add(tree)
-            res.append((rev,tree))
-    return res
+    return out.decode().split()
 def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule_tracker=[]):
     if type(commit) != str:
         commit = commit[-1]
@@ -96,12 +87,12 @@ def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule
     # Retry with later ones, newest first, since a fix always postdates the break.
     if build_res == False and not oss_fuzz_commit:
         ts = sorted(x.name.split("-")[-1].split(".")[0] for x in srcmap)
-        for rev,tree in harnessCandidates(pname,str2date(ts[0]),str2date(ts[-1])):
+        for rev in harnessCandidates(pname,str2date(ts[0]),str2date(ts[-1])):
             if tag:
-                dichotomy_log(localId,f"[!] [{commit}]: retry harness {rev[:9]} tree={tree[:8]}",tag)
+                dichotomy_log(localId,f"[!] [{commit}]: retry harness {rev[:9]}",tag)
             build_res = build_from_srcmap(cts,issue,ForceNoErrDump=OSS_ERR / f"{localId}_Compile_{commit}_{rev[:8]}.log",oss_fuzz_commit=rev,custom_script=submodule_tracker)
             if build_res == True:
-                HARNESS_PIN[localId] = (rev,tree)
+                HARNESS_PIN[localId] = rev
                 break
     if not poc: # Build only mode
         return leaveRet(build_res,cts.parent)
