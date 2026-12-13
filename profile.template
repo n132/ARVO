@@ -35,3 +35,10 @@ DEBUG               = True
 CPU_LIMIT           = False
 CLEAN_TMP           = True
 RM_IMAGES           = True
+CLEAN_OUT_BUILD     = True
+
+# Evaluation related: ablation switches, all off for normal runs
+EVAL_NOSRCMAP       = False
+EVAL_NOREBASE       = False
+EVAL_NOURLFIX       = False
+EVAL_NOCOMPONENT    = False
