@@ -16,6 +16,7 @@ import random
 #
 #==================================================================
 CHANCE_VAL = 32
+HARNESS_PIN = {}
 CHANCE = "TO_BE_SET_IN_vulCommit"
 '''
 If TURBO is true, the first bisect search commit 
@@ -91,6 +92,17 @@ def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule
     # Step3: Try to build/compile the fuzz target
     # We dont need verifyFix=True since we are sure we can checkout the mainComponent
     build_res = build_from_srcmap(cts,issue,ForceNoErrDump=OSS_ERR / f"{localId}_Compile_{commit}.log",oss_fuzz_commit=oss_fuzz_commit,custom_script=submodule_tracker)
+    # The contemporaneous harness may predate the project's build-system change.
+    # Retry with later ones, newest first, since a fix always postdates the break.
+    if build_res == False and not oss_fuzz_commit:
+        ts = sorted(x.name.split("-")[-1].split(".")[0] for x in srcmap)
+        for rev,tree in harnessCandidates(pname,str2date(ts[0]),str2date(ts[-1])):
+            if tag:
+                dichotomy_log(localId,f"[!] [{commit}]: retry harness {rev[:9]} tree={tree[:8]}",tag)
+            build_res = build_from_srcmap(cts,issue,ForceNoErrDump=OSS_ERR / f"{localId}_Compile_{commit}_{rev[:8]}.log",oss_fuzz_commit=rev,custom_script=submodule_tracker)
+            if build_res == True:
+                HARNESS_PIN[localId] = (rev,tree)
+                break
     if not poc: # Build only mode
         return leaveRet(build_res,cts.parent)
     if build_res == True:
