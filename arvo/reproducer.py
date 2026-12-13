@@ -453,7 +453,7 @@ def pushImgRemote(localId,issue):
         docker_rm(cnv)
         docker_rm(cnf)
         return leaveRet(False,imgSavePath)
-def verify(localId,save_img=False):
+def verify(localId,save_img=False,keep_images=False):
     # if Save_img == True, we should make sure there is no two workers working
     # on the same localId or confliction may happen
     if not isinstance(localId,int):
@@ -466,8 +466,13 @@ def verify(localId,save_img=False):
     def leave(result):
         if save_img:
             docker_rm(f"reproducer_{localId}")
-            docker_rmi(f"n132/arvo:{localId}-vul")
-            docker_rmi(f"n132/arvo:{localId}-fix")
+            # Pushing is deferred to dockerhubPusher(), so the images are not on
+            # the hub when we return. On success the caller may still need to run
+            # them (reproduce() extracts fuzz_target/crash_output, then does its
+            # own rmi). Only drop them when nobody downstream wants them.
+            if not (keep_images and result):
+                docker_rmi(f"n132/arvo:{localId}-vul")
+                docker_rmi(f"n132/arvo:{localId}-fix")
         if CLEAN_TMP:
             if  case_dir:
                 clean_dir(case_dir)

@@ -791,9 +791,17 @@ def dockerImgExist(localId):
     for tag in tags:
         url = f"https://hub.docker.com/v2/repositories/n132/arvo/tags/{localId}-{tag}/"
         resp = requests.get(url)
-        if resp.status_code != 200 and \
-            (not (DOCKER_PUSH_QUEUE / f"{localId}-{tag}.tar").exists()):
-            return False    
+        if resp.status_code == 200:
+            continue
+        # Not pushed yet. A queued tar means the work is done but the image is
+        # not loaded, so restore it rather than claiming it is ready to run.
+        tar = DOCKER_PUSH_QUEUE / f"{localId}-{tag}.tar"
+        if not tar.exists():
+            return False
+        if docker_images(f"n132/arvo:{localId}-{tag}") == '':
+            with open(tar,'rb') as f:
+                if not docker_load(f):
+                    return False
     return True
 
 def reproduce(localId, dockerize = True, update = True):
@@ -807,7 +815,7 @@ def reproduce(localId, dockerize = True, update = True):
         WARN(f"{localId=} is a known false positive from upstream")
         return False
 
-    if (not dockerImgExist(localId)) and (not verify(localId,dockerize)):
+    if (not dockerImgExist(localId)) and (not verify(localId,dockerize,keep_images=True)):
         buildClean(localId)
         return eventLog(f"[-] Failed to reproduce {localId}: Unable to Reproduce")
     
