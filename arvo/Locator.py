@@ -54,6 +54,27 @@ def _check_buid_prompt(s):
     INFO("*"*0x20)
     SUCCESS(f"commit: {s}")
     INFO("*"*0x20)
+def harnessCandidates(pname,since,until):
+    # OSS-Fuzz revs in (since,until] with a distinct projects/<pname> tree, newest first.
+    # The harness that builds a commit can postdate it, so a date lookup cannot find it.
+    repo = Path(DB_MAP().get("https://github.com/google/oss-fuzz.git",""))
+    if not (repo / ".git").exists():
+        return []
+    out = execute(['git','log','--format=%H',
+                   '--since='+since.isoformat(),'--until='+until.isoformat(),
+                   '--',f'projects/{pname}'],repo)
+    if not out:
+        return []
+    seen, res = set(), []
+    for rev in out.decode().split():
+        tree = execute(['git','rev-parse',f'{rev}:projects/{pname}'],repo,mute_log=True)
+        if not tree:
+            continue
+        tree = tree.decode()
+        if tree not in seen:
+            seen.add(tree)
+            res.append((rev,tree))
+    return res
 def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule_tracker=[]):
     if type(commit) != str:
         commit = commit[-1]
