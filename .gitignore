@@ -31,3 +31,4 @@ diff
 eval_*.py
 Diffs
 arvo/Patches
+*.db.bak*
