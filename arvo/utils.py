@@ -13,6 +13,12 @@ from collections.abc import Sized
 from .avoid         import avoid_issues
 from . import _profile
 
+# A deleted repo makes git ask for a username, and a sweep inherits tmux's TTY,
+# so it then waits on stdin forever. Never prompt: fail the clone instead.
+os.environ.setdefault("GIT_TERMINAL_PROMPT", "0")
+os.environ.setdefault("GIT_SSH_COMMAND", "ssh -oBatchMode=yes")
+os.environ.setdefault("HGPLAIN", "1")
+
 def trans_table(item_name,item_url,item_type):
     if _profile.EVAL_NOURLFIX:
         return item_name,item_url,item_type
@@ -620,7 +626,7 @@ def svn_clone(url,commit=None,dest=None,rename=None):
     def _svn_clone(url,dest,name=None):
         if dbCOPY(url,dest,name):
             return True
-        cmd = "svn co".split(" ")
+        cmd = "svn co --non-interactive".split(" ")
         cmd +=[url]
         if name:
             cmd.append(name)
@@ -645,7 +651,7 @@ def hg_clone(url,commit=None,dest=None,rename=None):
     def _hg_clone(url,dest,name=None):
         if dbCOPY(url,dest,name):
             return True
-        cmd = "hg clone".split(" ")
+        cmd = "hg clone --noninteractive".split(" ")
         cmd +=[url]
         if name:
             cmd.append(name)
