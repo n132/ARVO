@@ -43,6 +43,9 @@ TRANS_TABLE = {
     "/src/libXext": "https://gitlab.freedesktop.org/xorg/lib/libxext.git",
     "/src/fuzzing-headers": "https://github.com/JacobBarthelmeh/fuzzing-headers.git",
     "/src/wolf-ssl-ssh-fuzzers": "https://github.com/JacobBarthelmeh/wolf-ssl-ssh-fuzzers",
+    '/src/ghostpdl': "https://github.com/ArtifexSoftware/ghostpdl.git",
+    '/src/mupdf': "https://github.com/ArtifexSoftware/mupdf.git",
+    '/src/jbig2dec': "https://github.com/ArtifexSoftware/jbig2dec.git",
 }
 # Only include non git project
 TRANS_TYPE = {
@@ -111,6 +114,15 @@ globalStrReplace = {
     "https://github.com/guidovranken/fuzzing-headers.git": "https://github.com/JacobBarthelmeh/fuzzing-headers.git",
     "https://github.com/guidovranken/fuzzing-headers": "https://github.com/JacobBarthelmeh/fuzzing-headers",
     "https://github.com/guidovranken/wolf-ssl-ssh-fuzzers": "https://github.com/JacobBarthelmeh/wolf-ssl-ssh-fuzzers",
+    "git://git.ghostscript.com/ghostpdl": "https://github.com/ArtifexSoftware/ghostpdl",
+    "http://git.ghostscript.com/ghostpdl": "https://github.com/ArtifexSoftware/ghostpdl",
+    "https://git.ghostscript.com/ghostpdl": "https://github.com/ArtifexSoftware/ghostpdl",
+    "git://git.ghostscript.com/mupdf": "https://github.com/ArtifexSoftware/mupdf",
+    "http://git.ghostscript.com/mupdf": "https://github.com/ArtifexSoftware/mupdf",
+    "https://git.ghostscript.com/mupdf": "https://github.com/ArtifexSoftware/mupdf",
+    "git://git.ghostscript.com/jbig2dec": "https://github.com/ArtifexSoftware/jbig2dec",
+    "http://git.ghostscript.com/jbig2dec": "https://github.com/ArtifexSoftware/jbig2dec",
+    "https://git.ghostscript.com/jbig2dec": "https://github.com/ArtifexSoftware/jbig2dec",
 }
 # The las 
 pname_table = {
