@@ -845,9 +845,12 @@ def reproduce(localId, dockerize = True, update = True):
 
     # Published for other people to run, so it carries no local resource limits.
     run_cmd = ["docker", "run", "--rm", "-it"]
-    vul_cmd = [*run_cmd, f"n132/arvo:{localId}-vul", "arvo"]
-    reproducer_vul = shlex.join(vul_cmd)
+    reproducer_vul = shlex.join([*run_cmd, f"n132/arvo:{localId}-vul", "arvo"])
     reproducer_fix = shlex.join([*run_cmd, f"n132/arvo:{localId}-fix", "arvo"])
+    # Our own runs capture to a pipe, so -i would fail with "not a TTY" and that
+    # message would be stored as the crash output. -t alone keeps the CRLF style.
+    cap_cmd = ["docker", "run", "--rm", "-t"]
+    vul_cmd = [*cap_cmd, f"n132/arvo:{localId}-vul", "arvo"]
 
     res = report(localId,True)
     if not res: 
@@ -875,7 +878,7 @@ def reproduce(localId, dockerize = True, update = True):
             tmpstr+=x+"\n"
         fix_commit = tmpstr[:-1]
     # Get fuzz_target
-    cmd = [*run_cmd, f"n132/arvo:{localId}-fix", "grep", "-oP", "-m1", r"/out/\K\S+", "/bin/arvo"]
+    cmd = [*cap_cmd, f"n132/arvo:{localId}-fix", "grep", "-oP", "-m1", r"/out/\K\S+", "/bin/arvo"]
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode == 0:
         fuzz_target = result.stdout.strip()
