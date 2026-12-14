@@ -884,6 +884,14 @@ def reproduce(localId, dockerize = True, update = True):
         fuzz_target = "FAILED_TO_GET"
     # Get Stdout/Stderr
     tmpfile = tmpFile()
+    # Docker writes pull progress and pull errors to stderr, which would land in
+    # crash_output. Settle the image first so the capturing run prints only the PoC.
+    if docker_images(f"n132/arvo:{localId}-vul") == '' \
+       and subprocess.run(["docker","pull","-q",f"n132/arvo:{localId}-vul"],
+                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+        FAIL(f"[-] {localId}: n132/arvo:{localId}-vul unavailable, crash_output not captured")
+        buildClean(localId)
+        return False
     with open(tmpfile, "w") as f:
         subprocess.run(vul_cmd, stdout=f,stderr=f)
     with open(tmpfile,'rb') as f:
