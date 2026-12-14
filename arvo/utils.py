@@ -69,6 +69,9 @@ def tmpFile():
     tmpfile = tmpDir() / tmpFileName()
     tmpfile.touch()
     return tmpfile
+# The only roots clean_dir may delete inside. Every path it is given is built
+# from one of them, so anything else is a bug rather than a path for sudo.
+_CLEANABLE_ROOTS = (OSS_OUT, OSS_WORK, OSS_TMP)
 def clean_dir(victim):
     if not victim.exists():
         return True
@@ -76,8 +79,19 @@ def clean_dir(victim):
         shutil.rmtree(victim)
         return True
     except:
-        WARN(f"[Permission] Failed to remove tmp file {victim}")
+        pass
+    # The container runs as root and leaves root-owned subdirectories that the
+    # user cannot empty; the rest of the code already uses sudo for this reason.
+    # sudo widens what a wrong path would destroy, so prove the path first:
+    # resolved, strictly inside a known root, and never the root itself.
+    victim = Path(victim).resolve()
+    if not any(r.resolve() in victim.parents for r in _CLEANABLE_ROOTS):
+        WARN(f"[Permission] Refusing to sudo-remove an unexpected path {victim}")
         return False
+    if check_call(["sudo","rm","-rf","--",str(victim)]):
+        return True
+    WARN(f"[Permission] Failed to remove tmp file {victim}")
+    return False
 def buildClean(localId):
     if CLEAN_OUT_BUILD:
         # INFO(f"[Cleaning] OUT for {localId}")
