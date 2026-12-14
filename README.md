@@ -30,7 +30,7 @@ In this work, we propose a method to produce a new security dataset which ensure
 
 - Source code: https://github.com/n132/arvo
 - Dataset: https://github.com/n132/ARVO-Meta
-- Dataset (Hugging Face): https://huggingface.co/datasets/n132n132/ARVO
+- Hugging Face: https://huggingface.co/datasets/n132n132/ARVO
 
 # 🚀 Quickstart via Docker (Recommended)
 
