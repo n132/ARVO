@@ -287,23 +287,46 @@ def rebaseDockerfile(dockerfile_path,commit_date):
     if _profile.EVAL_NOREBASE:
         return True
     def _getBase(date,repo="gcr.io/oss-fuzz-base/base-builder"):
+        # Tag list comes from the registry's public Docker v2 API. The "manifest"
+        # map is Google's extension that carries per-digest creation times, which
+        # is all `gcloud container images list-tags` ever did here. These repos are
+        # public, so the read is anonymous: no gcloud SDK and no key are required.
         cache_name = repo.split("/")[-1]
-        CACHE_FILE = f"/tmp/{cache_name}_cache.json"
+        CACHE_FILE = f"/tmp/{cache_name}_cache.v2.json"
         CACHE_TTL = 86400  # 24 hours
         if os.path.exists(CACHE_FILE) and (time.time() - os.path.getmtime(CACHE_FILE)) < CACHE_TTL:
             with open(CACHE_FILE, 'r') as f: res = json.load(f)
         else:
-            cmd = [
-                "gcloud", "container", "images", "list-tags",
-                repo, "--format=json", "--sort-by=timestamp"
-            ]
-            res = execute(cmd).decode()
-            res = json.loads(res)
+            host, path = repo.split("/", 1)
+            try:
+                resp = requests.get(f"https://{host}/v2/{path}/tags/list", timeout=120)
+                resp.raise_for_status()
+                manifest = resp.json().get("manifest", {})
+            except Exception as e:
+                eventLog(f"[-] _getBase: failed to list tags for {repo}: {e}")
+                return None
+            res = []
+            for digest, meta in manifest.items():
+                ts_ms = int(meta.get("timeCreatedMs") or 0)
+                # Reproducible builds pin creation time to the epoch; such an
+                # entry carries no usable date, so it must not enter the search.
+                if ts_ms <= 0:
+                    continue
+                res.append({"digest": digest, "ts": ts_ms // 1000})
+            if not res:
+                eventLog(f"[-] _getBase: no dated tags found for {repo}")
+                return None
+            res.sort(key=lambda x: x["ts"])
             with open(CACHE_FILE, 'w') as f: f.write(json.dumps(res,indent=4))
-        ts = []
-        for x in res: ts.append(int(parse(x['timestamp']['datetime']).timestamp()))
+        ts = [x["ts"] for x in res]
         target_ts = int(parse(date).timestamp())
-        return res[bisect_right(ts, target_ts - 1) - 1]['digest'].split(":")[1]
+        idx = bisect_right(ts, target_ts - 1) - 1
+        if idx < 0:
+            # Target predates every image; fall back to the oldest rather than
+            # letting the negative index silently select the newest one.
+            WARN(f"_getBase: {date} predates all {repo} images, using the oldest")
+            idx = 0
+        return res[idx]['digest'].split(":")[1]
     # Load the Dockerfile
     try:
         with open(dockerfile_path) as f: data = f.read()
@@ -320,6 +343,9 @@ def rebaseDockerfile(dockerfile_path,commit_date):
     if repo == 'ossfuzz/base-builder' or repo == 'ossfuzz/base-libfuzzer': repo = "gcr.io/oss-fuzz-base/base-builder"
     if ":" in repo: repo = repo.split(":")[0]
     image_hash = _getBase(commit_date,repo)
+    if not image_hash:
+        eventLog(f"[-] rebaseDockerfile: Failed to resolve a base image for {repo} at {commit_date}")
+        return False
     data = re.sub(r"FROM .*",f"FROM {repo}@sha256:"+image_hash+"\nRUN apt-get update -y\n",data)
     with open(dockerfile_path,'w') as f: f.write(data)
     return True

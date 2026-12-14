@@ -225,18 +225,9 @@ def docker_save(img_name,output_name):
         cmd = ['docker','save',"-o", output_name , img_name]
         return check_call(cmd,stdout=f,stderr=f)
 def docker_build(args,logFile=None):
+    # buildx has no per-step memory limit, so DOCKER_MEMORY_LIMIT/DOCKER_CPU_LIMIT
+    # apply to containers (docker run/create) only, not to image builds.
     cmd = ["docker", "build"]
-    limit = getattr(_profile, "DOCKER_MEMORY_LIMIT", None)
-    if limit:
-        # BuildKit uses --resource. The legacy builder uses --memory.
-        help_text = subprocess.run(cmd + ["--help"], stdout=subprocess.PIPE, text=True).stdout
-        if "--resource " in help_text:
-            cmd.extend(["--resource", f"memory={limit}"])
-        elif "--memory " in help_text:
-            cmd.append(f"--memory={limit}")
-        else:
-            FAIL("This Docker builder needs per-step memory limit support to use DOCKER_MEMORY_LIMIT.")
-            return False
     cmd.extend(args)
     INFO("[+] Docker Build: \n"+" ".join(cmd))
     if logFile:

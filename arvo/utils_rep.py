@@ -75,6 +75,8 @@ def unitExplore(issues,log_file,remove_result=True):
         todo = updateTodo(issues,log_file)
         doing = []
 def xExplore(issues, log_file, hook):
+    if not log_file.endswith(".log"):
+        log_file = log_file+".log"
     log_file    = Explorer / log_file
     log_file    = touchLogfile(log_file)
     todo        = updateTodo(issues,log_file)

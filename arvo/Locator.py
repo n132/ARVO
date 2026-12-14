@@ -16,6 +16,10 @@ import random
 #
 #==================================================================
 CHANCE_VAL = 32
+# Harnesses to try on one unbuildable candidate. CHANCE caps how many candidates
+# may fail; nothing capped the builds each one spends. Measured over 877 such
+# builds, no harness past the 2nd ever rescued a candidate except in one project.
+MAX_HARNESS_RETRY = 3
 CHANCE = "TO_BE_SET_IN_vulCommit"
 '''
 If TURBO is true, the first bisect search commit 
@@ -54,6 +58,18 @@ def _check_buid_prompt(s):
     INFO("*"*0x20)
     SUCCESS(f"commit: {s}")
     INFO("*"*0x20)
+def harnessCandidates(pname,since,until):
+    # OSS-Fuzz revs in (since,until] touching projects/<pname>, newest first.
+    # The harness that builds a commit can postdate it, so a date lookup cannot find it.
+    repo = Path(DB_MAP().get("https://github.com/google/oss-fuzz.git",""))
+    if not (repo / ".git").exists():
+        return []
+    out = execute(['git','log','--format=%H',
+                   '--since='+since.isoformat(),'--until='+until.isoformat(),
+                   '--',f'projects/{pname}'],repo)
+    if not out:
+        return []
+    return out.decode().split()
 def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule_tracker=[]):
     if type(commit) != str:
         commit = commit[-1]
@@ -70,6 +86,16 @@ def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule
     # Step3: Try to build/compile the fuzz target
     # We dont need verifyFix=True since we are sure we can checkout the mainComponent
     build_res = build_from_srcmap(cts,issue,ForceNoErrDump=OSS_ERR / f"{localId}_Compile_{commit}.log",oss_fuzz_commit=oss_fuzz_commit,custom_script=submodule_tracker)
+    # The contemporaneous harness may predate the project's build-system change.
+    # Retry with later ones, newest first, since a fix always postdates the break.
+    if build_res == False and not oss_fuzz_commit:
+        ts = sorted(x.name.split("-")[-1].split(".")[0] for x in srcmap)
+        for rev in harnessCandidates(issue['project'],str2date(ts[0]),str2date(ts[-1]))[:MAX_HARNESS_RETRY]:
+            if tag:
+                dichotomy_log(localId,f"[!] [{commit}]: retry harness {rev[:9]}",tag)
+            build_res = build_from_srcmap(cts,issue,ForceNoErrDump=OSS_ERR / f"{localId}_Compile_{commit}_{rev[:8]}.log",oss_fuzz_commit=rev,custom_script=submodule_tracker)
+            if build_res == True:
+                break
     if not poc: # Build only mode
         return leaveRet(build_res,cts.parent)
     if build_res == True:
@@ -383,7 +409,49 @@ def checkIfSubmodule(diff_file):
         return diff_ctx
     else:
         return False
+# Forges that serve a commit under a predictable path, keyed by HOST. The chain
+# in reportFix compares whole clone URLs, so it missed 373 rows whose repo had
+# only changed scheme or moved host.
+_GITLAB_HOSTS = ("foss.heptapod.net", "code.videolan.org", "invent.kde.org",
+                 "gitlab.torproject.org", "gitlab.freedesktop.org")
+_HG_HOSTS     = ("hg.nginx.org", "hg.mozilla.org")
+
+def _commitUrlByHost(repo, commit):
+    host, _, path = re.sub(r"^[a-z+]+://", "", repo).partition("/")
+    path = path.strip("/")
+    stem = path[:-4] if path.endswith(".git") else path
+    name = stem.split("/")[-1]
+    if host.startswith("gitlab.") or host in _GITLAB_HOSTS:
+        return f"https://{host}/{stem}/-/commit/{commit}"
+    if host in _HG_HOSTS:
+        return f"https://{host}/{stem}/rev/{commit}"
+    if host in ("git.ghostscript.com", "cgit.ghostscript.com"):
+        # Artifex's own cgit demands credentials; every repo is mirrored on GitHub.
+        return f"https://github.com/ArtifexSoftware/{name}/commit/{commit}"
+    if host == "code.qt.io":
+        return f"https://code.qt.io/cgit/{stem}.git/commit/?id={commit}"
+    if host == "anongit.freedesktop.org":
+        return f"https://gitlab.freedesktop.org/{stem.removeprefix('git/')}/-/commit/{commit}"
+    if host == "git.qemu.org":
+        return f"https://gitlab.com/qemu-project/{name}/-/commit/{commit}"
+    if host == "git.torproject.org":
+        return f"https://gitlab.torproject.org/tpo/core/{name}/-/commit/{commit}"
+    if host == "git.libssh.org":
+        return f"https://{host}/{stem}.git/commit/?id={commit}"
+    if host == "git.libreoffice.org":
+        return f"https://{host}/{stem}/+/{commit}"
+    if host == "sourceware.org":
+        return f"https://sourceware.org/git/?p={name}.git;a=commitdiff;h={commit}"
+    if host == "thekelleys.org.uk":
+        return f"https://thekelleys.org.uk/gitweb/?p={name}.git;a=commit;h={commit}"
+    if host == "git.gnunet.org":
+        return f"https://git.gnunet.org/?p={name}.git;a=commit;h={commit}"
+    if host == "git.gnupg.org":
+        return f"https://git.gnupg.org/cgi-bin/gitweb.cgi?p={name}.git;a=commit;h={commit}"
+    return None
+
 def reportFix(repo,commit):
+    origin = repo
     if repo.startswith("https://github.com") or repo.startswith("http://github.com"):
         repo = repo[:-4] if repo.endswith(".git") else repo
         repo = repo[:-1] if repo.endswith("/") else repo
@@ -405,8 +473,6 @@ def reportFix(repo,commit):
         repo = 'https://github.com/ArtifexSoftware/ghostpdl/commit/'
     elif repo == "git://git.ghostscript.com/mupdf.git":
         repo = 'https://github.com/ArtifexSoftware/mupdf/commit/'
-    elif repo == 'git://thekelleys.org.uk/dnsmasq.git':
-        repo = repo+" -> "
     elif repo == "git://sourceware.org/git/binutils-gdb.git":
         repo = 'https://github.com/bminor/binutils-gdb/commit/'
     elif repo == "git://w1.fi/srv/git/hostap.git":
@@ -431,6 +497,10 @@ def reportFix(repo,commit):
         repo = 'https://invent.kde.org/frameworks/extra-cmake-modules/-/commit/'
     elif repo == 'git://git.ghostscript.com/jbig2dec.git':
         repo = 'https://github.com/ArtifexSoftware/jbig2dec/commit/'
+    if repo == origin:
+        mapped = _commitUrlByHost(origin, commit)
+        if mapped:
+            return mapped
     res = repo + commit
     if ".googlesource.com" in res:
         res+="%5E%21/"
@@ -791,9 +861,17 @@ def dockerImgExist(localId):
     for tag in tags:
         url = f"https://hub.docker.com/v2/repositories/n132/arvo/tags/{localId}-{tag}/"
         resp = requests.get(url)
-        if resp.status_code != 200 and \
-            (not (DOCKER_PUSH_QUEUE / f"{localId}-{tag}.tar").exists()):
-            return False    
+        if resp.status_code == 200:
+            continue
+        # Not pushed yet. A queued tar means the work is done but the image is
+        # not loaded, so restore it rather than claiming it is ready to run.
+        tar = DOCKER_PUSH_QUEUE / f"{localId}-{tag}.tar"
+        if not tar.exists():
+            return False
+        if docker_images(f"n132/arvo:{localId}-{tag}") == '':
+            with open(tar,'rb') as f:
+                if not docker_load(f):
+                    return False
     return True
 
 def reproduce(localId, dockerize = True, update = True):
@@ -807,16 +885,20 @@ def reproduce(localId, dockerize = True, update = True):
         WARN(f"{localId=} is a known false positive from upstream")
         return False
 
-    if (not dockerImgExist(localId)) and (not verify(localId,dockerize)):
+    if (not dockerImgExist(localId)) and (not verify(localId,dockerize,keep_images=True)):
         buildClean(localId)
         return eventLog(f"[-] Failed to reproduce {localId}: Unable to Reproduce")
     
     reproduced      = True
 
-    run_cmd = docker_container_command("run", "--rm", "-it")
-    vul_cmd = [*run_cmd, f"n132/arvo:{localId}-vul", "arvo"]
-    reproducer_vul = shlex.join(vul_cmd)
+    # Published for other people to run, so it carries no local resource limits.
+    run_cmd = ["docker", "run", "--rm", "-it"]
+    reproducer_vul = shlex.join([*run_cmd, f"n132/arvo:{localId}-vul", "arvo"])
     reproducer_fix = shlex.join([*run_cmd, f"n132/arvo:{localId}-fix", "arvo"])
+    # Our own runs capture to a pipe, so -i would fail with "not a TTY" and that
+    # message would be stored as the crash output. -t alone keeps the CRLF style.
+    cap_cmd = ["docker", "run", "--rm", "-t"]
+    vul_cmd = [*cap_cmd, f"n132/arvo:{localId}-vul", "arvo"]
 
     res = report(localId,True)
     if not res: 
@@ -844,7 +926,7 @@ def reproduce(localId, dockerize = True, update = True):
             tmpstr+=x+"\n"
         fix_commit = tmpstr[:-1]
     # Get fuzz_target
-    cmd = [*run_cmd, f"n132/arvo:{localId}-fix", "grep", "-oP", "-m1", r"/out/\K\S+", "/bin/arvo"]
+    cmd = [*cap_cmd, f"n132/arvo:{localId}-fix", "grep", "-oP", "-m1", r"/out/\K\S+", "/bin/arvo"]
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode == 0:
         fuzz_target = result.stdout.strip()
@@ -853,6 +935,14 @@ def reproduce(localId, dockerize = True, update = True):
         fuzz_target = "FAILED_TO_GET"
     # Get Stdout/Stderr
     tmpfile = tmpFile()
+    # Docker writes pull progress and pull errors to stderr, which would land in
+    # crash_output. Settle the image first so the capturing run prints only the PoC.
+    if docker_images(f"n132/arvo:{localId}-vul") == '' \
+       and subprocess.run(["docker","pull","-q",f"n132/arvo:{localId}-vul"],
+                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+        FAIL(f"[-] {localId}: n132/arvo:{localId}-vul unavailable, crash_output not captured")
+        buildClean(localId)
+        return False
     with open(tmpfile, "w") as f:
         subprocess.run(vul_cmd, stdout=f,stderr=f)
     with open(tmpfile,'rb') as f:

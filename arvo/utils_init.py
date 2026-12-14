@@ -1,4 +1,5 @@
 from ._profile      import *
+from .              import _profile
 import os, json
 from pathlib        import Path
 #==================================================================
@@ -11,6 +12,13 @@ DEBUG = DEBUG
 
 if 'ARVO_Turbo' not in locals():
     ARVO_Turbo = False
+if 'CLEAN_OUT_BUILD' not in locals():
+    CLEAN_OUT_BUILD = True
+
+# Evaluation ablation switches: tolerate an older _profile.py that predates them
+for _eval_flag in ('EVAL_NOSRCMAP','EVAL_NOREBASE','EVAL_NOURLFIX','EVAL_NOCOMPONENT'):
+    if not hasattr(_profile,_eval_flag):
+        setattr(_profile,_eval_flag,False)
 
 STAMP_DELAY = "-0000"
 # Options: oss-fuzz/infra/base-images/base-runner/Dockerfile

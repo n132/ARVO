@@ -232,8 +232,28 @@ class GitTool():
             cmd = ['git','merge-base','--is-ancestor',commit1,commit2]
             
             if isinstance(commit1,str) and isinstance(commit2,str) and execute_ret(cmd, cwd = self.repo)==0:
-                # cmd = ['git','log','--format=%H',f'{commit1}..{commit2}','--no-merges']
-                cmd = ['git','log','--format=%H',f'{commit1}..{commit2}']
+                # `a..b` is a SET, not a path: everything reachable from b and
+                # not from a. A merge drags its whole branch into it.
+                #
+                #   mainline  @---@---@---@---@     the only orderable line
+                #              \     /   \ /
+                #   branch      @---@     @         also in a..b, but a bisect
+                #                                   cannot order these against
+                #                                   the mainline, and their
+                #                                   trees can lack files added
+                #                                   on mainline after the fork
+                #
+                # assimp 42486642 probed such a commit: it forked before
+                # fuzz/assimp_fuzzer.cc existed, so every build failed and the
+                # whole chance budget went on commits that cannot build.
+                #
+                # --first-parent keeps the mainline and the merge commits, so an
+                # answer is the point a fix entered the branch. It only makes
+                # sense when commit1 is itself on that chain: when it is not,
+                # the range would silently skip the real history, so fall back.
+                on_chain = execute(['git','rev-list','--first-parent',f'{commit1}~1..{commit2}'],self.repo)
+                first_parent = ['--first-parent'] if on_chain and commit1 in on_chain.decode() else []
+                cmd = ['git','log','--format=%H',*first_parent,f'{commit1}..{commit2}']
                 res = execute(cmd,self.repo)
                 if not res:
                     return False
