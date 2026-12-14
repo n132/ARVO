@@ -843,7 +843,8 @@ def reproduce(localId, dockerize = True, update = True):
     
     reproduced      = True
 
-    run_cmd = docker_container_command("run", "--rm", "-it")
+    # Published for other people to run, so it carries no local resource limits.
+    run_cmd = ["docker", "run", "--rm", "-it"]
     vul_cmd = [*run_cmd, f"n132/arvo:{localId}-vul", "arvo"]
     reproducer_vul = shlex.join(vul_cmd)
     reproducer_fix = shlex.join([*run_cmd, f"n132/arvo:{localId}-fix", "arvo"])
