@@ -15,7 +15,7 @@
   doi={10.1109/EuroSP68448.2026.00060}}
 ```
 
-The code to generate the ARVO dataset is public on [ARVO][8]. The generated dokcer images and related metadata are updated on [dockerhub][10] and [the release page][9].
+The code to generate the ARVO dataset is public on [ARVO][8]. The generated docker images and related metadata are updated on [dockerhub][10] and [the release page][9].
 
 
 ## Abstract
@@ -82,4 +82,7 @@ arvo report 25402 # regenerate the report
 [4]: https://github.com/n132/ARVO/blob/main/.github/workflows/arvo-ci.yml
 [5]: https://github.com/google/oss-fuzz/issues/12732
 [6]: https://huggingface.co/datasets/n132n132/ARVO
+[8]: https://github.com/n132/arvo
+[9]: https://github.com/n132/ARVO-Meta/releases
+[10]: https://hub.docker.com/r/n132/arvo
 
