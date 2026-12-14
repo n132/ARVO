@@ -405,7 +405,49 @@ def checkIfSubmodule(diff_file):
         return diff_ctx
     else:
         return False
+# Forges that serve a commit under a predictable path, keyed by HOST. The chain
+# in reportFix compares whole clone URLs, so it missed 373 rows whose repo had
+# only changed scheme or moved host.
+_GITLAB_HOSTS = ("foss.heptapod.net", "code.videolan.org", "invent.kde.org",
+                 "gitlab.torproject.org", "gitlab.freedesktop.org")
+_HG_HOSTS     = ("hg.nginx.org", "hg.mozilla.org")
+
+def _commitUrlByHost(repo, commit):
+    host, _, path = re.sub(r"^[a-z+]+://", "", repo).partition("/")
+    path = path.strip("/")
+    stem = path[:-4] if path.endswith(".git") else path
+    name = stem.split("/")[-1]
+    if host.startswith("gitlab.") or host in _GITLAB_HOSTS:
+        return f"https://{host}/{stem}/-/commit/{commit}"
+    if host in _HG_HOSTS:
+        return f"https://{host}/{stem}/rev/{commit}"
+    if host in ("git.ghostscript.com", "cgit.ghostscript.com"):
+        # Artifex's own cgit demands credentials; every repo is mirrored on GitHub.
+        return f"https://github.com/ArtifexSoftware/{name}/commit/{commit}"
+    if host == "code.qt.io":
+        return f"https://code.qt.io/cgit/{stem}.git/commit/?id={commit}"
+    if host == "anongit.freedesktop.org":
+        return f"https://gitlab.freedesktop.org/{stem.removeprefix('git/')}/-/commit/{commit}"
+    if host == "git.qemu.org":
+        return f"https://gitlab.com/qemu-project/{name}/-/commit/{commit}"
+    if host == "git.torproject.org":
+        return f"https://gitlab.torproject.org/tpo/core/{name}/-/commit/{commit}"
+    if host == "git.libssh.org":
+        return f"https://{host}/{stem}.git/commit/?id={commit}"
+    if host == "git.libreoffice.org":
+        return f"https://{host}/{stem}/+/{commit}"
+    if host == "sourceware.org":
+        return f"https://sourceware.org/git/?p={name}.git;a=commitdiff;h={commit}"
+    if host == "thekelleys.org.uk":
+        return f"https://thekelleys.org.uk/gitweb/?p={name}.git;a=commit;h={commit}"
+    if host == "git.gnunet.org":
+        return f"https://git.gnunet.org/?p={name}.git;a=commit;h={commit}"
+    if host == "git.gnupg.org":
+        return f"https://git.gnupg.org/cgi-bin/gitweb.cgi?p={name}.git;a=commit;h={commit}"
+    return None
+
 def reportFix(repo,commit):
+    origin = repo
     if repo.startswith("https://github.com") or repo.startswith("http://github.com"):
         repo = repo[:-4] if repo.endswith(".git") else repo
         repo = repo[:-1] if repo.endswith("/") else repo
@@ -427,8 +469,6 @@ def reportFix(repo,commit):
         repo = 'https://github.com/ArtifexSoftware/ghostpdl/commit/'
     elif repo == "git://git.ghostscript.com/mupdf.git":
         repo = 'https://github.com/ArtifexSoftware/mupdf/commit/'
-    elif repo == 'git://thekelleys.org.uk/dnsmasq.git':
-        repo = repo+" -> "
     elif repo == "git://sourceware.org/git/binutils-gdb.git":
         repo = 'https://github.com/bminor/binutils-gdb/commit/'
     elif repo == "git://w1.fi/srv/git/hostap.git":
@@ -453,6 +493,10 @@ def reportFix(repo,commit):
         repo = 'https://invent.kde.org/frameworks/extra-cmake-modules/-/commit/'
     elif repo == 'git://git.ghostscript.com/jbig2dec.git':
         repo = 'https://github.com/ArtifexSoftware/jbig2dec/commit/'
+    if repo == origin:
+        mapped = _commitUrlByHost(origin, commit)
+        if mapped:
+            return mapped
     res = repo + commit
     if ".googlesource.com" in res:
         res+="%5E%21/"
