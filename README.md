@@ -28,6 +28,7 @@ In this work, we propose a method to produce a new security dataset which ensure
 
 - Source code: https://github.com/n132/arvo
 - Dataset: https://github.com/n132/ARVO-Meta
+- Dataset on Hugging Face: https://huggingface.co/datasets/n132n132/ARVO
 
 ## Paper
 
@@ -48,7 +49,7 @@ docker run --rm -it n132/arvo:42487096-vul arvo compile
 docker run --rm -it n132/arvo:42487096-fix arvo compile
 ```
 
-ARVO metadata and dataset are stored in: [ARVO-meta][3]
+ARVO metadata and dataset are stored in: [ARVO-meta][3] and on [Hugging Face][6]
 
 # 🛠️ Rebuild the Database (Optional)
 
@@ -80,4 +81,5 @@ arvo report 25402 # regenerate the report
 [3]: https://github.com/n132/ARVO-Meta/releases
 [4]: https://github.com/n132/ARVO/blob/main/.github/workflows/arvo-ci.yml
 [5]: https://github.com/google/oss-fuzz/issues/12732
+[6]: https://huggingface.co/datasets/n132n132/ARVO
 
