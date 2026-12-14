@@ -16,7 +16,6 @@ import random
 #
 #==================================================================
 CHANCE_VAL = 32
-HARNESS_PIN = {}
 CHANCE = "TO_BE_SET_IN_vulCommit"
 '''
 If TURBO is true, the first bisect search commit 
@@ -92,7 +91,6 @@ def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule
                 dichotomy_log(localId,f"[!] [{commit}]: retry harness {rev[:9]}",tag)
             build_res = build_from_srcmap(cts,issue,ForceNoErrDump=OSS_ERR / f"{localId}_Compile_{commit}_{rev[:8]}.log",oss_fuzz_commit=rev,custom_script=submodule_tracker)
             if build_res == True:
-                HARNESS_PIN[localId] = rev
                 break
     if not poc: # Build only mode
         return leaveRet(build_res,cts.parent)
