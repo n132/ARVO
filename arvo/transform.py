@@ -54,6 +54,13 @@ TRANS_TYPE = {
 
 # Order matters please don't change it if you are not sure the influence
 globalStrReplace = {
+    # mirrors.kernel.org resolves to IPv6 with no egress here and needs 7s to
+    # connect over IPv4, so the fetch times out inside the container and the
+    # image build fails. archive.ubuntu.com serves the same pool in about 1s.
+    'https://mirrors.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
+    'http://mirrors.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
+    'https://mirrors.edge.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
+    'http://mirrors.edge.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
     'git://anongit.freedesktop.org/xorg/lib/libXext': 'https://gitlab.freedesktop.org/xorg/lib/libxext.git',
     'git://anongit.freedesktop.org/mesa/drm': 'https://gitlab.freedesktop.org/mesa/libdrm.git',
     'git://anongit.freedesktop.org/git/xorg/lib/libXfixes': 'https://gitlab.freedesktop.org/xorg/lib/libxfixes.git',
