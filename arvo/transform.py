@@ -74,6 +74,11 @@ globalStrReplace = {
     # in Python 3.12), so apt has no candidate and the install step fails.
     # setuptools carries the distutils that gpsd's scons build looks for.
     'scons python3-distutils': 'scons python3-setuptools',
+    # zlibc left Debian after buster and is in neither focal nor noble, so
+    # apt has no candidate and the whole install step fails.  Nothing links
+    # against it: it was a transparent-decompression preload, not a build
+    # dependency.  Drop it and keep the rest of the line intact.
+    'autoconf zlibc libtool': 'autoconf libtool',
     'git://anongit.freedesktop.org/xorg/lib/libXext': 'https://gitlab.freedesktop.org/xorg/lib/libxext.git',
     'git://anongit.freedesktop.org/mesa/drm': 'https://gitlab.freedesktop.org/mesa/libdrm.git',
     'git://anongit.freedesktop.org/git/xorg/lib/libXfixes': 'https://gitlab.freedesktop.org/xorg/lib/libxfixes.git',
