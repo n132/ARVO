@@ -24,9 +24,29 @@ def updateLogfile(localid,res,log_file):
     tmp[localid] = res
     with open(log_file,'a') as f:
         f.write(json.dumps(tmp)+"\n")
-def updateTodo(issues,log_file):
+def updateTodo(issues,log_file,retry_failed=False):
+    """The issues from `issues` that still need a run.
+
+    A log line is {"<localId>": <result>}.  An id may be logged more than once,
+    so the last line for it wins and a later success supersedes an earlier
+    failure.  By default every id already in the log counts as done.  With
+    retry_failed, the ids whose last recorded result was falsy are handed back
+    out: a failure recorded before a fix landed is not evidence about the code
+    as it stands now.
+    """
+    result = dict()
     with open(log_file,'r') as f:
-        done = [ int(list(json.loads(x).keys())[0]) for x in f.readlines()]
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            entry = json.loads(line)
+            key   = list(entry.keys())[0]
+            result[int(key)] = entry[key]
+    if retry_failed:
+        done = {k for k,v in result.items() if v}
+    else:
+        done = set(result)
     return [_  for _ in issues if _ not in done]
 def reportExplore(issues,log_file,remove_reported=True):
     log_file    = Explorer / log_file
@@ -74,13 +94,16 @@ def unitExplore(issues,log_file,remove_result=True):
         updateLogfile(choice,res,log_file)
         todo = updateTodo(issues,log_file)
         doing = []
-def xExplore(issues, log_file, hook):
+def xExplore(issues, log_file, hook, retry_failed=False):
     if not log_file.endswith(".log"):
         log_file = log_file+".log"
     log_file    = Explorer / log_file
     log_file    = touchLogfile(log_file)
-    todo        = updateTodo(issues,log_file)
+    todo        = updateTodo(issues,log_file,retry_failed)
     doing = []
+    # retry_failed hands a failed id back out, so without this the run would
+    # pick it again the moment it fails again, forever.
+    attempted = set()
     while len(todo)> 0 :
         choice = random.choice(todo)
         INFO(f"[+] Checking {choice}")
@@ -95,7 +118,9 @@ def xExplore(issues, log_file, hook):
             todo = [x for x in todo if x not in doing]
             continue
         updateLogfile(choice,res,log_file)
-        todo = updateTodo(issues,log_file)
+        attempted.add(choice)
+        todo = [_ for _ in updateTodo(issues,log_file,retry_failed)
+                if _ not in attempted]
         doing = []
 def archive(issues,log_file):
     log_file    = Explorer / log_file
