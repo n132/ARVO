@@ -46,6 +46,8 @@ TRANS_TABLE = {
     '/src/ghostpdl': "https://github.com/ArtifexSoftware/ghostpdl.git",
     '/src/mupdf': "https://github.com/ArtifexSoftware/mupdf.git",
     '/src/jbig2dec': "https://github.com/ArtifexSoftware/jbig2dec.git",
+    '/src/njs': "https://github.com/nginx/njs",
+    '/src/nginx': "https://github.com/nginx/nginx",
 }
 # Only include non git project
 TRANS_TYPE = {
@@ -61,6 +63,17 @@ globalStrReplace = {
     'http://mirrors.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
     'https://mirrors.edge.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
     'http://mirrors.edge.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
+    # nginx retired its Mercurial server: hg.nginx.org still answers but no
+    # longer serves a repository, so the clone aborts and takes the build
+    # with it.  Swap the whole command, as the pcre2 and x265 rules do.
+    'hg clone http://hg.nginx.org/njs': 'git clone https://github.com/nginx/njs',
+    'hg clone https://hg.nginx.org/njs': 'git clone https://github.com/nginx/njs',
+    'hg clone http://hg.nginx.org/nginx/': 'git clone https://github.com/nginx/nginx',
+    'hg clone http://hg.nginx.org/nginx': 'git clone https://github.com/nginx/nginx',
+    # python3-distutils was dropped in Ubuntu 24.04 (distutils left the stdlib
+    # in Python 3.12), so apt has no candidate and the install step fails.
+    # setuptools carries the distutils that gpsd's scons build looks for.
+    'scons python3-distutils': 'scons python3-setuptools',
     'git://anongit.freedesktop.org/xorg/lib/libXext': 'https://gitlab.freedesktop.org/xorg/lib/libxext.git',
     'git://anongit.freedesktop.org/mesa/drm': 'https://gitlab.freedesktop.org/mesa/libdrm.git',
     'git://anongit.freedesktop.org/git/xorg/lib/libXfixes': 'https://gitlab.freedesktop.org/xorg/lib/libxfixes.git',
