@@ -1,5 +1,6 @@
 # Functions to Reproduction Test
 import json
+import traceback
 from pathlib import Path
 import random
 from .utils import OSS_LOCK,ARVO
@@ -117,6 +118,13 @@ def xExplore(issues, log_file, hook, retry_failed=False):
             INFO(f"[+] Another thead is working on this issue, skip...")
             todo = [x for x in todo if x not in doing]
             continue
+        except Exception as e:
+            # A sweep runs for days over thousands of issues.  Before this, one
+            # issue raising anything at all ended the whole run and the rest
+            # were never attempted.  Record the failure and carry on; once the
+            # cause is fixed, retry_failed brings this id back.
+            WARN(traceback.format_exc())
+            res = eventLog(f"{choice} raised {type(e).__name__}: {e}")
         updateLogfile(choice,res,log_file)
         attempted.add(choice)
         todo = [_ for _ in updateTodo(issues,log_file,retry_failed)
