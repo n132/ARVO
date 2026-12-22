@@ -286,10 +286,18 @@ def vulCommit(localId,retryChance=None,hint=None):
                 # Fallback: assume path is the submodule name
                 submodule_name = path
             
-            # Get submodule relative or absolute URL from .gitmodules
-            sub_url = subprocess.check_output([
-                "git", "config", "-f", ".gitmodules", "--get", f"submodule.{submodule_name}.url"
-            ], text=True,cwd = repo).strip()
+            # Get submodule relative or absolute URL from .gitmodules.
+            # git exits 1 when the key is absent, which the name fallback above
+            # makes likely.  The caller already treats a falsy return as "no
+            # url", so report it that way instead of letting CalledProcessError
+            # escape and take the whole sweep down with it.
+            try:
+                sub_url = subprocess.check_output([
+                    "git", "config", "-f", ".gitmodules", "--get", f"submodule.{submodule_name}.url"
+                ], text=True,cwd = repo).strip()
+            except subprocess.CalledProcessError:
+                WARN(f"No url in .gitmodules for submodule.{submodule_name}")
+                return None
             scheme = urllib.parse.urlparse(sub_url).scheme
             
             if scheme and scheme!='':
@@ -300,7 +308,10 @@ def vulCommit(localId,retryChance=None,hint=None):
                     ct+=1
                     sub_url = sub_url[3:]
             else:
-                PANIC(f"Failed to handle {sub_url=}")
+                # PANIC exits the process, which would end the whole sweep over
+                # one unrecognised relative url.  The caller handles None.
+                WARN(f"Failed to handle {sub_url=}")
+                return None
             super_url = subprocess.check_output([
                 "git", "remote", "get-url", "origin"
             ], text=True,cwd = repo).strip()
