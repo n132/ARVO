@@ -154,11 +154,13 @@ def fixDockerfile(dockerfile_path,project,commit_date):
         # libjxl's bundled skcms uses __builtin_ia32_vcvtph2ps256 which was
         # removed in clang 22+.  Replace with the equivalent _mm256_cvtph_ps
         # intrinsic at build time (source is volume-mounted).
-        # The mounted libjxl has no submodules, so skcms may not be there at
-        # all.  2>/dev/null hides the message but not the exit status, and
-        # build.sh runs under set -e, so a missing file killed the compile
-        # before it started.  '#' delimits the outer sed so '||' can appear.
-        dft.appendLine(r'''RUN sed -i '1s#^#sed -i "s/__builtin_ia32_vcvtph2ps256((I16)half)/(F)_mm256_cvtph_ps((__m128i)half)/" /src/libjxl/third_party/skcms/src/Transform_inl.h 2>/dev/null || true\n#' $SRC/build.sh || true''')
+        # skcms is a libjxl submodule.  The image cloned libjxl --recursive,
+        # but the bind mount replaces /src/libjxl with a plain clone, so
+        # third_party/ arrives empty and the sed below has nothing to edit.
+        # Populate the submodules first, at compile time, after the mount:
+        # clone() only clones, and a Dockerfile RUN would be too early.
+        # '#' delimits the outer sed so the inner path may contain '/'.
+        dft.appendLine(r'''RUN sed -i '1s#^#git -C /src/libjxl submodule update --init --recursive --depth 1\nsed -i "s/__builtin_ia32_vcvtph2ps256((I16)half)/(F)_mm256_cvtph_ps((__m128i)half)/" /src/libjxl/third_party/skcms/src/Transform_inl.h\n#' $SRC/build.sh || true''')
     elif project == "jbig2dec":
         dft.replace(r'RUN cd tests .*',"")
     elif project == 'dlplibs':
