@@ -15,9 +15,11 @@ TRANS_TABLE = {
     '/src/libmicrohttpd': 'https://git.gnunet.org/libmicrohttpd.git',
     '/src/wireshark': 'https://github.com/wireshark/wireshark.git',
     '/src/kimageformats': 'https://invent.kde.org/frameworks/kimageformats.git',
-    '/src/extra-cmake-modules': 'https://invent.kde.org/frameworks/extra-cmake-modules.git',
+    '/src/extra-cmake-modules': 'https://github.com/KDE/extra-cmake-modules.git',
     '/src/kcodecs': 'https://github.com/KDE/kcodecs.git',
-    '/src/karchive': 'https://invent.kde.org/frameworks/karchive.git',
+    '/src/karchive': 'https://github.com/KDE/karchive.git',
+    '/src/qtbase': 'https://github.com/qt/qtbase.git',
+    '/src/qttools': 'https://github.com/qt/qttools.git',
     '/src/libtheora': 'https://gitlab.xiph.org/xiph/theora.git',
     '/src/libva': "https://github.com/intel/libva.git",
     '/src/libssh2': "https://github.com/libssh2/libssh2.git",
@@ -79,15 +81,23 @@ globalStrReplace = {
     # against it: it was a transparent-decompression preload, not a build
     # dependency.  Drop it and keep the rest of the line intact.
     'autoconf zlibc libtool': 'autoconf libtool',
-    # kimageformats clones 18 repos inside the image, and the build dies
-    # whenever one of them is unreachable: invent.kde.org times out and
-    # the qtbase fetch breaks mid-pack.  Every srcmap component is bind
-    # mounted over /src/<name> at compile time anyway, so these trees are
-    # thrown away; only libjpeg-turbo and bzip2 are not in the srcmap and
-    # they come from reliable hosts.  Let a clone fail without taking the
-    # image with it, rather than dropping the clones outright.
+    # kimageformats clones its 18 dependencies from inside prepare_build.sh,
+    # where neither TRANS_TABLE nor this table can see them.  invent.kde.org
+    # and code.qt.io both drop large fetches here -- a 321s timeout on
+    # extra-cmake-modules, a mid-pack 'early EOF' on qtbase -- and the
+    # script runs under bash -eu, so one bad fetch ends the image build.
+    # Point the clones at the GitHub mirrors, which carry the same commits
+    # (each recorded rev was checked against them), matching what the two
+    # tables above now say for the same repos.
     "RUN $SRC/kimageformats/autotests/ossfuzz/prepare_build.sh":
-        r"RUN sed -i 's#^\(git clone .*\)$#\1 || true#' $SRC/kimageformats/autotests/ossfuzz/prepare_build.sh && $SRC/kimageformats/autotests/ossfuzz/prepare_build.sh",
+        "RUN sed -i"
+        " -e 's#https://invent.kde.org/frameworks/#https://github.com/KDE/#g'"
+        # code[.]qt[.]io, not code.qt.io: the literal spelling is itself a
+        # key in this table, so it would rewrite this sed script and leave
+        # a no-op behind.  [.] matches the same character to sed.
+        " -e 's#git://code[.]qt[.]io/qt/#https://github.com/qt/#g'"
+        " $SRC/kimageformats/autotests/ossfuzz/prepare_build.sh"
+        " && $SRC/kimageformats/autotests/ossfuzz/prepare_build.sh",
     # noble moved apt's sources to deb822 in sources.list.d/ubuntu.sources
     # and left /etc/apt/sources.list a comment stub, so the project's own
     # uncomment-deb-src sed matches nothing and `apt-get build-dep` dies
@@ -127,9 +137,12 @@ globalStrReplace = {
     "https://dlcdn.apache.org/maven/maven-3/3.8.5/binaries/apache-maven-3.8.5-bin.zip":'https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.8.5/apache-maven-3.8.5-bin.zip',
     "https://opus-codec.org/static/testvectors/opus_testvectors.tar.gz":"http://opus-codec.org/static/testvectors/opus_testvectors.tar.gz",
     "https://anongit.freedesktop.org/git/harfbuzz.git": "https://github.com/harfbuzz/harfbuzz.git",
-    "git://anongit.kde.org/extra-cmake-modules":"https://invent.kde.org/frameworks/extra-cmake-modules.git",
+    "git://anongit.kde.org/extra-cmake-modules":"https://github.com/KDE/extra-cmake-modules.git",
     'git://anongit.kde.org/kimageformats':'https://invent.kde.org/frameworks/kimageformats.git',
-    "git://anongit.kde.org/karchive":"https://invent.kde.org/frameworks/karchive.git",
+    "git://anongit.kde.org/karchive":"https://github.com/KDE/karchive.git",
+    "https://invent.kde.org/frameworks/extra-cmake-modules": "https://github.com/KDE/extra-cmake-modules",
+    "https://invent.kde.org/frameworks/karchive": "https://github.com/KDE/karchive",
+    "git://code.qt.io/qt/": "https://github.com/qt/",
     "git://git.savannah.gnu.org/gnulib.git":"https://github.com/coreutils/gnulib.git",
     'svn co http://llvm.org/svn/llvm-project/llvm/trunk':"git clone https://github.com/llvm/llvm-project.git",
     'svn co svn://vcs.exim.org/pcre/code/trunk':'git clone https://github.com/PhilipHazel/pcre2',
