@@ -79,6 +79,15 @@ globalStrReplace = {
     # against it: it was a transparent-decompression preload, not a build
     # dependency.  Drop it and keep the rest of the line intact.
     'autoconf zlibc libtool': 'autoconf libtool',
+    # kimageformats clones 18 repos inside the image, and the build dies
+    # whenever one of them is unreachable: invent.kde.org times out and
+    # the qtbase fetch breaks mid-pack.  Every srcmap component is bind
+    # mounted over /src/<name> at compile time anyway, so these trees are
+    # thrown away; only libjpeg-turbo and bzip2 are not in the srcmap and
+    # they come from reliable hosts.  Let a clone fail without taking the
+    # image with it, rather than dropping the clones outright.
+    "RUN $SRC/kimageformats/autotests/ossfuzz/prepare_build.sh":
+        r"RUN sed -i 's#^\(git clone .*\)$#\1 || true#' $SRC/kimageformats/autotests/ossfuzz/prepare_build.sh && $SRC/kimageformats/autotests/ossfuzz/prepare_build.sh",
     # noble moved apt's sources to deb822 in sources.list.d/ubuntu.sources
     # and left /etc/apt/sources.list a comment stub, so the project's own
     # uncomment-deb-src sed matches nothing and `apt-get build-dep` dies
