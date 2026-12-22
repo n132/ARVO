@@ -19,6 +19,11 @@ UserName            = 'root'
 # buildx has no per-step limit.
 DOCKER_MEMORY_LIMIT = None  # Set to "20g" for a 20 GiB limit per container
 DOCKER_CPU_LIMIT = None  # Set to 4 or 1.5 CPUs per container
+# --cpus is a bandwidth quota: nproc inside the container still reports every
+# host core, so `make -j$(nproc)` keeps its full fan-out and RAM scales with
+# the host's core count.  DOCKER_CPUSET pins the container to real cores, so
+# nproc -- and with it -j, and with it peak RSS -- actually shrinks.
+DOCKER_CPUSET = None  # Set to "0-31" to pin containers to 32 cores
 ARVO_DIR            = f'/src/ARVO/arvo' # Path of ARVO
 gcloud_key          = f'Path-of-the-gcloud-key' 
 OSS_LOCK_DIR        = f'/data/oss-lock/'

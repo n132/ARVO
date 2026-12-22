@@ -133,6 +133,9 @@ def docker_container_command(action, *args):
     cpus = getattr(_profile, "DOCKER_CPU_LIMIT", None)
     if cpus is not None:
         options.append(f"--cpus={cpus}")
+    cpuset = getattr(_profile, "DOCKER_CPUSET", None)
+    if cpuset:
+        options.append(f"--cpuset-cpus={cpuset}")
     return ["docker", action, *options, *args]
 
 def docker_create(name,img):
