@@ -79,6 +79,13 @@ globalStrReplace = {
     # against it: it was a transparent-decompression preload, not a build
     # dependency.  Drop it and keep the rest of the line intact.
     'autoconf zlibc libtool': 'autoconf libtool',
+    # noble moved apt's sources to deb822 in sources.list.d/ubuntu.sources
+    # and left /etc/apt/sources.list a comment stub, so the project's own
+    # uncomment-deb-src sed matches nothing and `apt-get build-dep` dies
+    # with "You must put some 'deb-src' URIs".  Flip Types: deb as well,
+    # guarded so it stays a no-op on focal, where that file is absent.
+    r"sed -i -e '/^#\s*deb-src.*\smain\s\+restricted/s/^#//' /etc/apt/sources.list":
+        r"sed -i -e '/^#\s*deb-src.*\smain\s\+restricted/s/^#//' /etc/apt/sources.list ; sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true",
     'git://anongit.freedesktop.org/xorg/lib/libXext': 'https://gitlab.freedesktop.org/xorg/lib/libxext.git',
     'git://anongit.freedesktop.org/mesa/drm': 'https://gitlab.freedesktop.org/mesa/libdrm.git',
     'git://anongit.freedesktop.org/git/xorg/lib/libXfixes': 'https://gitlab.freedesktop.org/xorg/lib/libxfixes.git',
