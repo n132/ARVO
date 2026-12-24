@@ -31,7 +31,13 @@ def fixDockerfile(dockerfile_path,project,commit_date):
     # Pin pip<21 for Python 3.5/3.6 compat (pip 20.3.4 is last for py3.5).
     # Also pin ninja<1.11 because ninja 1.11+ uses Python 3.6+ type annotations
     # in its wrapper script, breaking on Python 3.5 base images.
-    dft.replace(r'pip3 install ([^&\n]*?)meson([^\n]*)', r'pip3 install --upgrade "pip<21" && pip3 install \1meson\2')
+    def _pinPip(match):
+        # A line that already passes --root-user-action needs pip>=21.1 to parse
+        # it, so pinning pip<21 first breaks the command the pin is meant to help.
+        if '--root-user-action' in match.group(0):
+            return match.group(0)
+        return f'pip3 install --upgrade "pip<21" && pip3 install {match.group(1)}meson{match.group(2)}'
+    dft.replace(r'pip3 install ([^&\n]*?)meson([^\n]*)', _pinPip)
     # Pin ninja in pip install lines only (not apt-get install ninja-build etc.)
     dft.replace(r'(pip3 install\s[^\n]*) ninja', r'\1 "ninja<1.11"')
     dft.strReplace('pip3 install ninja', 'pip3 install "ninja<1.11"')
