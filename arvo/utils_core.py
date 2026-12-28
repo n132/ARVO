@@ -170,8 +170,8 @@ def fixDockerfile(dockerfile_path,project,commit_date):
     elif project == "jbig2dec":
         dft.replace(r'RUN cd tests .*',"")
     elif project == 'dlplibs':
-        dft.replace(r"ADD",'# ADD')
-        dft.replace(r"RUN wget",'#RUN wget')
+        dft.replace(r"(ADD .*corpus.*)",r'# \1')
+        dft.replace(r"(RUN wget .*corpus.*)",r'# \1')
     elif project == 'quickjs':
         dft.strReplace('https://github.com/horhof/quickjs','https://github.com/bellard/quickjs')
     elif project == 'cryptofuzz':
@@ -404,6 +404,8 @@ def fixBuildScript(file,pname):
         dft.insertLineBefore(line,'echo "pushd instdir/program && mv *fuzzer $OUT" >> $SRC/libreoffice/bin/oss-fuzz-build.sh')
     elif pname == 'jbig2dec':
         dft.replace('unzip.*','exit 0')
+    elif pname == 'dlplibs':
+        dft.replace(r"cp \*_seed_corpus\.zip \$OUT","cp *_seed_corpus.zip $OUT || true")
     elif pname == "ghostscript":
         old = r"mv \$SRC\/freetype freetype"
         new = "cp -r $SRC/freetype freetype"
