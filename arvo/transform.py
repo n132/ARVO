@@ -65,6 +65,7 @@ globalStrReplace = {
     'http://mirrors.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
     'https://mirrors.edge.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
     'http://mirrors.edge.kernel.org/ubuntu/': 'http://archive.ubuntu.com/ubuntu/',
+    'https://www.tcpdump.org/release/libpcap-1.9.1.tar.gz': 'http://archive.ubuntu.com/ubuntu/pool/main/libp/libpcap/libpcap_1.9.1.orig.tar.gz',
     # nginx retired its Mercurial server: hg.nginx.org still answers but no
     # longer serves a repository, so the clone aborts and takes the build
     # with it.  Swap the whole command, as the pcre2 and x265 rules do.
