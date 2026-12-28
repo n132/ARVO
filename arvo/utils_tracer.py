@@ -43,13 +43,13 @@ def customSrcmap_PM(srcmap):
         data = json.load(f)
 
     ## Update srcmap
-    for key in data:
+    for key in list(data.keys()):
         nk, data[key]['url'], data[key]['type'] = trans_table(key,data[key]['url'],data[key]['type'])
         if data[key]['url'] == None:
             del(data[key])
+            continue
         if nk != key:
-            data[nk] = data[key]
-            del(data[key])
+            data[nk] = data.pop(key)
 
     # vk = "/src/"+pname
     # if vk in data:
@@ -104,6 +104,7 @@ def customSrcmap(srcmap,pname,commit):
         nk, data[key]['url'], data[key]['type'] = trans_table(key,data[key]['url'],data[key]['type'])
         if data[key]['url'] == None:
             del(data[key])
+            continue
         if nk != key:
             data[nk] = data.pop(key)
     vk = "/src/"+pname
