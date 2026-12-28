@@ -12,6 +12,13 @@ NoOperation = [
     "/src/LPM/external.protobuf/src/external.protobuf",
     "/src/libprotobuf-mutator/build/external.protobuf/src/external.protobuf",
 ]
+AUTOCONF_271 = '''RUN if ! autoconf --version 2>/dev/null | head -1 | awk '{split($NF,v,"."); if (v[1]>2 || (v[1]==2 && v[2]>=71)) exit 0; else exit 1}'; then \
+            apt-get install -y wget && \
+            wget -q https://ftp.gnu.org/gnu/autoconf/autoconf-2.72.tar.gz && \
+            tar xzf autoconf-2.72.tar.gz && cd autoconf-2.72 && \
+            ./configure --prefix=/usr && make && make install && \
+            cd .. && rm -rf autoconf-2.72 autoconf-2.72.tar.gz; \
+        fi'''
 def fixDockerfile(dockerfile_path,project,commit_date):
     if _profile.EVAL_NOURLFIX:
         return True
@@ -149,13 +156,9 @@ def fixDockerfile(dockerfile_path,project,commit_date):
     elif project == 'imagemagick':
         dft.replace(r'RUN svn .*heic_corpus.*',"RUN mkdir /src/heic_corpus && touch /src/heic_corpus/XxX")
         # libtiff requires autoconf >= 2.71; install a newer autoconf if the base image has an older one
-        dft.appendLine('''RUN if ! autoconf --version 2>/dev/null | head -1 | awk '{split($NF,v,"."); if (v[1]>2 || (v[1]==2 && v[2]>=71)) exit 0; else exit 1}'; then \
-            apt-get install -y wget && \
-            wget -q https://ftp.gnu.org/gnu/autoconf/autoconf-2.72.tar.gz && \
-            tar xzf autoconf-2.72.tar.gz && cd autoconf-2.72 && \
-            ./configure --prefix=/usr && make && make install && \
-            cd .. && rm -rf autoconf-2.72 autoconf-2.72.tar.gz; \
-        fi''')
+        dft.appendLine(AUTOCONF_271)
+    elif project == 'libvips':
+        dft.appendLine(AUTOCONF_271)
     elif project == 'kimageformats':
         # libjxl's bundled skcms uses __builtin_ia32_vcvtph2ps256 which was
         # removed in clang 22+.  Replace with the equivalent _mm256_cvtph_ps
