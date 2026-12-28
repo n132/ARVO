@@ -411,6 +411,9 @@ def fixBuildScript(file,pname):
         dft.replace('unzip.*','exit 0')
     elif pname == 'dlplibs':
         dft.replace(r"cp \*_seed_corpus\.zip \$OUT","cp *_seed_corpus.zip $OUT || true")
+    elif pname == 'openexr':
+        dft.insertLineBefore('./src/test/oss-fuzz/oss-fuzz_build.sh',
+            '''sed -i 's|"master" CACHE STRING "OpenJPH git repo tag"|"a1d29daad8f96a76d112d8945d2f3fe402324425" CACHE STRING "OpenJPH git repo tag"|' $SRC/openexr/cmake/OpenEXRSetup.cmake || true''')
     elif pname == "ghostscript":
         old = r"mv \$SRC\/freetype freetype"
         new = "cp -r $SRC/freetype freetype"
