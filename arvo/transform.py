@@ -72,6 +72,9 @@ globalStrReplace = {
     'hg clone https://hg.nginx.org/njs': 'git clone https://github.com/nginx/njs',
     'hg clone http://hg.nginx.org/nginx/': 'git clone https://github.com/nginx/nginx',
     'hg clone http://hg.nginx.org/nginx': 'git clone https://github.com/nginx/nginx',
+    'git clone --depth=1 https://bitbucket.org/jwzawadzki/wireshark-fuzzdb.git':
+        'mkdir -p $SRC/wireshark-fuzzdb/samples'
+        ' && touch $SRC/wireshark-fuzzdb/samples/placeholder',
     # python3-distutils was dropped in Ubuntu 24.04 (distutils left the stdlib
     # in Python 3.12), so apt has no candidate and the install step fails.
     # setuptools carries the distutils that gpsd's scons build looks for.
@@ -185,7 +188,8 @@ pname_table = {
     'skia-ftz':'skia',
 }
 removed_repo = [
-    '/src/cryptofuzz-corpora', "/src/flac-fuzzers"
+    '/src/cryptofuzz-corpora', "/src/flac-fuzzers",
+    '/src/wireshark-fuzzdb',
 ]
 def check_trans_table(item_name,item_url,item_type):
     if item_name in removed_repo:

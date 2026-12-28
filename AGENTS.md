@@ -1,6 +1,6 @@
 # Working on ARVO
 
-Four rules. They exist because several agents and sweeps share this checkout and
+Five rules. They exist because several agents and sweeps share this checkout and
 this machine at the same time.
 
 ## 1. Do not apply a patch until the user says so
@@ -46,8 +46,7 @@ clearest as the stage it fails at:
                                    ^ keyword miss: falls back to mounting
 ```
 
-Do not put this kind of commentary in the source. The code says what it does;
-the commit says why it changed.
+Do not put this kind of commentary in the source either — see rule 5.
 
 ## 3. Do not run anything that takes more than ~5 seconds
 
@@ -79,6 +78,16 @@ They are produced by the pipeline and read by other runs; a hand-edit is
 invisible to the next agent and unreproducible. Fix the code that writes them,
 then let a run regenerate the rows. If a row really has to change by hand, say
 why and wait.
+
+## 5. Do not write comments in the code
+
+Add none. Not a block above a function, not a note on a tricky line, not a
+"why" next to a workaround. Existing comments stay — deleting them is its own
+change, and not one you were asked to make.
+
+The explanation still has to go somewhere: put it in the commit message, where
+rule 2 already asks for it, or in your reply. A comment rots in place while the
+code moves on; a commit message is dated and stays true.
 
 ## House notes
 
