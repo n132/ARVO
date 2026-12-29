@@ -171,7 +171,7 @@ def fixDockerfile(dockerfile_path,project,commit_date):
         # '#' delimits the outer sed so the inner path may contain '/'.
         dft.appendLine(r'''RUN sed -i '1s#^#git -C /src/libjxl submodule update --init --recursive --depth 1\nsed -i "s/__builtin_ia32_vcvtph2ps256((I16)half)/(F)_mm256_cvtph_ps((__m128i)half)/" /src/libjxl/third_party/skcms/src/Transform_inl.h\n#' $SRC/build.sh || true''')
     elif project == 'ntopng':
-        dft.appendLine(r'''RUN sed -i '1s#^#git -C /src/ntopng submodule update --init --depth 1 third-party/clickhouse-cpp\n#' $SRC/build.sh || true''')
+        dft.appendLine(r'''RUN sed -i '1s#^#git -C /src/ntopng submodule update --init --depth 1 third-party/clickhouse-cpp || true\n#' $SRC/build.sh || true''')
     elif project == "jbig2dec":
         dft.replace(r'RUN cd tests .*',"")
     elif project == 'dlplibs':
