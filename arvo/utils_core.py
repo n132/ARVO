@@ -177,6 +177,7 @@ def fixDockerfile(dockerfile_path,project,commit_date):
     elif project == 'dlplibs':
         dft.replace(r"(ADD .*corpus.*)",r'# \1')
         dft.replace(r"(RUN wget .*corpus.*)",r'# \1')
+        dft.appendLine(AUTOCONF_271)
     elif project == 'quickjs':
         dft.strReplace('https://github.com/horhof/quickjs','https://github.com/bellard/quickjs')
     elif project == 'cryptofuzz':
@@ -411,7 +412,6 @@ def fixBuildScript(file,pname):
         dft.replace('unzip.*','exit 0')
     elif pname == 'dlplibs':
         dft.replace(r"cp \*_seed_corpus\.zip \$OUT","cp *_seed_corpus.zip $OUT || true")
-        dft.insertLineat(0, r'''sed -i 's/AC_PREREQ(\[2\.72\])/AC_PREREQ([2.71])/' $SRC/libstaroffice/configure.ac || true''')
     elif pname == 'openexr':
         dft.insertLineBefore('./src/test/oss-fuzz/oss-fuzz_build.sh',
             '''sed -i 's|"master" CACHE STRING "OpenJPH git repo tag"|"a1d29daad8f96a76d112d8945d2f3fe402324425" CACHE STRING "OpenJPH git repo tag"|' $SRC/openexr/cmake/OpenEXRSetup.cmake || true''')
