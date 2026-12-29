@@ -73,6 +73,8 @@ globalStrReplace = {
     'hg clone https://hg.nginx.org/njs': 'git clone https://github.com/nginx/njs',
     'hg clone http://hg.nginx.org/nginx/': 'git clone https://github.com/nginx/nginx',
     'hg clone http://hg.nginx.org/nginx': 'git clone https://github.com/nginx/nginx',
+    'hg import $SRC/add_fuzzers.diff --no-commit':
+        'git apply $SRC/add_fuzzers.diff || patch -p1 < $SRC/add_fuzzers.diff',
     'git clone --depth=1 https://bitbucket.org/jwzawadzki/wireshark-fuzzdb.git':
         'mkdir -p $SRC/wireshark-fuzzdb/samples'
         ' && touch $SRC/wireshark-fuzzdb/samples/placeholder',
