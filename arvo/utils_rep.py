@@ -95,7 +95,7 @@ def unitExplore(issues,log_file,remove_result=True):
         updateLogfile(choice,res,log_file)
         todo = updateTodo(issues,log_file)
         doing = []
-def xExplore(issues, log_file, hook, retry_failed=False):
+def xExplore(issues, log_file, hook, retry_failed=False, **hook_kwargs):
     if not log_file.endswith(".log"):
         log_file = log_file+".log"
     log_file    = Explorer / log_file
@@ -112,7 +112,7 @@ def xExplore(issues, log_file, hook, retry_failed=False):
         lock = FileLock(OSS_LOCK / f"{choice}.lock")
         try:
             with lock.acquire(timeout=.3):
-                res     = hook(choice)
+                res     = hook(choice, **hook_kwargs)
         except Timeout:
             doing.append(choice)
             INFO(f"[+] Another thead is working on this issue, skip...")
