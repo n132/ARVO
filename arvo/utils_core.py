@@ -12,6 +12,13 @@ NoOperation = [
     "/src/LPM/external.protobuf/src/external.protobuf",
     "/src/libprotobuf-mutator/build/external.protobuf/src/external.protobuf",
 ]
+AUTOCONF_271 = '''RUN if ! autoconf --version 2>/dev/null | head -1 | awk '{split($NF,v,"."); if (v[1]>2 || (v[1]==2 && v[2]>=71)) exit 0; else exit 1}'; then \
+            apt-get install -y wget && \
+            wget -q https://ftp.gnu.org/gnu/autoconf/autoconf-2.72.tar.gz && \
+            tar xzf autoconf-2.72.tar.gz && cd autoconf-2.72 && \
+            ./configure --prefix=/usr && make && make install && \
+            cd .. && rm -rf autoconf-2.72 autoconf-2.72.tar.gz; \
+        fi'''
 def fixDockerfile(dockerfile_path,project,commit_date):
     if _profile.EVAL_NOURLFIX:
         return True
@@ -31,7 +38,13 @@ def fixDockerfile(dockerfile_path,project,commit_date):
     # Pin pip<21 for Python 3.5/3.6 compat (pip 20.3.4 is last for py3.5).
     # Also pin ninja<1.11 because ninja 1.11+ uses Python 3.6+ type annotations
     # in its wrapper script, breaking on Python 3.5 base images.
-    dft.replace(r'pip3 install ([^&\n]*?)meson([^\n]*)', r'pip3 install --upgrade "pip<21" && pip3 install \1meson\2')
+    def _pinPip(match):
+        # A line that already passes --root-user-action needs pip>=21.1 to parse
+        # it, so pinning pip<21 first breaks the command the pin is meant to help.
+        if '--root-user-action' in match.group(0):
+            return match.group(0)
+        return f'pip3 install --upgrade "pip<21" && pip3 install {match.group(1)}meson{match.group(2)}'
+    dft.replace(r'pip3 install ([^&\n]*?)meson([^\n]*)', _pinPip)
     # Pin ninja in pip install lines only (not apt-get install ninja-build etc.)
     dft.replace(r'(pip3 install\s[^\n]*) ninja', r'\1 "ninja<1.11"')
     dft.strReplace('pip3 install ninja', 'pip3 install "ninja<1.11"')
@@ -143,23 +156,28 @@ def fixDockerfile(dockerfile_path,project,commit_date):
     elif project == 'imagemagick':
         dft.replace(r'RUN svn .*heic_corpus.*',"RUN mkdir /src/heic_corpus && touch /src/heic_corpus/XxX")
         # libtiff requires autoconf >= 2.71; install a newer autoconf if the base image has an older one
-        dft.appendLine('''RUN if ! autoconf --version 2>/dev/null | head -1 | awk '{split($NF,v,"."); if (v[1]>2 || (v[1]==2 && v[2]>=71)) exit 0; else exit 1}'; then \
-            apt-get install -y wget && \
-            wget -q https://ftp.gnu.org/gnu/autoconf/autoconf-2.72.tar.gz && \
-            tar xzf autoconf-2.72.tar.gz && cd autoconf-2.72 && \
-            ./configure --prefix=/usr && make && make install && \
-            cd .. && rm -rf autoconf-2.72 autoconf-2.72.tar.gz; \
-        fi''')
+        dft.appendLine(AUTOCONF_271)
+    elif project == 'libvips':
+        dft.appendLine(AUTOCONF_271)
     elif project == 'kimageformats':
         # libjxl's bundled skcms uses __builtin_ia32_vcvtph2ps256 which was
         # removed in clang 22+.  Replace with the equivalent _mm256_cvtph_ps
         # intrinsic at build time (source is volume-mounted).
-        dft.appendLine(r'''RUN sed -i '1s|^|sed -i "s/__builtin_ia32_vcvtph2ps256((I16)half)/(F)_mm256_cvtph_ps((__m128i)half)/" /src/libjxl/third_party/skcms/src/Transform_inl.h 2>/dev/null\n|' $SRC/build.sh || true''')
+        # skcms is a libjxl submodule.  The image cloned libjxl --recursive,
+        # but the bind mount replaces /src/libjxl with a plain clone, so
+        # third_party/ arrives empty and the sed below has nothing to edit.
+        # Populate the submodules first, at compile time, after the mount:
+        # clone() only clones, and a Dockerfile RUN would be too early.
+        # '#' delimits the outer sed so the inner path may contain '/'.
+        dft.appendLine(r'''RUN sed -i '1s#^#git -C /src/libjxl submodule update --init --recursive --depth 1\nsed -i "s/__builtin_ia32_vcvtph2ps256((I16)half)/(F)_mm256_cvtph_ps((__m128i)half)/" /src/libjxl/third_party/skcms/src/Transform_inl.h\n#' $SRC/build.sh || true''')
+    elif project == 'ntopng':
+        dft.appendLine(r'''RUN sed -i '1s#^#git -C /src/ntopng submodule update --init --depth 1 third-party/clickhouse-cpp || true\n#' $SRC/build.sh || true''')
     elif project == "jbig2dec":
         dft.replace(r'RUN cd tests .*',"")
     elif project == 'dlplibs':
-        dft.replace(r"ADD",'# ADD')
-        dft.replace(r"RUN wget",'#RUN wget')
+        dft.replace(r"(ADD .*corpus.*)",r'# \1')
+        dft.replace(r"(RUN wget .*corpus.*)",r'# \1')
+        dft.appendLine(AUTOCONF_271)
     elif project == 'quickjs':
         dft.strReplace('https://github.com/horhof/quickjs','https://github.com/bellard/quickjs')
     elif project == 'cryptofuzz':
@@ -392,6 +410,11 @@ def fixBuildScript(file,pname):
         dft.insertLineBefore(line,'echo "pushd instdir/program && mv *fuzzer $OUT" >> $SRC/libreoffice/bin/oss-fuzz-build.sh')
     elif pname == 'jbig2dec':
         dft.replace('unzip.*','exit 0')
+    elif pname == 'dlplibs':
+        dft.replace(r"cp \*_seed_corpus\.zip \$OUT","cp *_seed_corpus.zip $OUT || true")
+    elif pname == 'openexr':
+        dft.insertLineBefore('./src/test/oss-fuzz/oss-fuzz_build.sh',
+            '''sed -i 's|"master" CACHE STRING "OpenJPH git repo tag"|"a1d29daad8f96a76d112d8945d2f3fe402324425" CACHE STRING "OpenJPH git repo tag"|' $SRC/openexr/cmake/OpenEXRSetup.cmake || true''')
     elif pname == "ghostscript":
         old = r"mv \$SRC\/freetype freetype"
         new = "cp -r $SRC/freetype freetype"

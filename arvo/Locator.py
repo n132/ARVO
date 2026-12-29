@@ -286,10 +286,18 @@ def vulCommit(localId,retryChance=None,hint=None):
                 # Fallback: assume path is the submodule name
                 submodule_name = path
             
-            # Get submodule relative or absolute URL from .gitmodules
-            sub_url = subprocess.check_output([
-                "git", "config", "-f", ".gitmodules", "--get", f"submodule.{submodule_name}.url"
-            ], text=True,cwd = repo).strip()
+            # Get submodule relative or absolute URL from .gitmodules.
+            # git exits 1 when the key is absent, which the name fallback above
+            # makes likely.  The caller already treats a falsy return as "no
+            # url", so report it that way instead of letting CalledProcessError
+            # escape and take the whole sweep down with it.
+            try:
+                sub_url = subprocess.check_output([
+                    "git", "config", "-f", ".gitmodules", "--get", f"submodule.{submodule_name}.url"
+                ], text=True,cwd = repo).strip()
+            except subprocess.CalledProcessError:
+                WARN(f"No url in .gitmodules for submodule.{submodule_name}")
+                return None
             scheme = urllib.parse.urlparse(sub_url).scheme
             
             if scheme and scheme!='':
@@ -300,7 +308,10 @@ def vulCommit(localId,retryChance=None,hint=None):
                     ct+=1
                     sub_url = sub_url[3:]
             else:
-                PANIC(f"Failed to handle {sub_url=}")
+                # PANIC exits the process, which would end the whole sweep over
+                # one unrecognised relative url.  The caller handles None.
+                WARN(f"Failed to handle {sub_url=}")
+                return None
             super_url = subprocess.check_output([
                 "git", "remote", "get-url", "origin"
             ], text=True,cwd = repo).strip()
@@ -824,25 +835,38 @@ def dockerhubPusher():
     
     # The bandwith is usually the limit so we don't do multi-process
     while True:
-        todo =list(DOCKER_PUSH_QUEUE.iterdir())
+        # Only <localId>-<tag>.tar is pushable.  docker save writes
+        # .tmp-<name><rand> beside its target and renames on success, so an
+        # interrupted save leaves a partial file here forever.  Counting one as
+        # work kept this loop alive on an otherwise empty queue, re-listing and
+        # re-printing the same name without end.  Leave it on disk: a save
+        # running right now owns a .tmp- file too, and removing it would
+        # corrupt that save.
+        todo = []
+        for x in DOCKER_PUSH_QUEUE.iterdir():
+            if re.fullmatch(r"\d+-(?:vul|fix)\.tar", x.name):
+                todo.append(x)
+            else:
+                WARN(f"Not a queued image, skipping: {x.name}")
         if len(todo) == 0:
             SUCCESS("All local images are pushed to remote")
             break
         random.shuffle(todo)
+        # A pass that pushes nothing will not push anything next time either,
+        # so stop instead of spinning on the same failures.
+        progress = False
         for x in todo:
             if not x.exists():
                 continue
             print(x.name)
-            parts = x.name.split("-")
-            if len(parts)!=2:
-                continue
-            localId,tag = parts
+            localId,tag = x.name.split("-")
             tag = tag.split(".")[0]
             url = f"https://hub.docker.com/v2/repositories/n132/arvo/tags/{localId}-{tag}/"
             resp = requests.get(url)
             if resp.status_code == 200:
                 INFO(f"n132/arvo:{localId}-{tag} exists")
                 os.remove(x)
+                progress = True
                 continue
             if not docker_load(open(x)):
                 FAIL(f"FAILED to docker load {str(x)}")
@@ -854,6 +878,10 @@ def dockerhubPusher():
                 FAIL(f"FAILED to docker rmi n132/arvo:{localId}-{tag}")
                 continue
             os.remove(x)
+            progress = True
+        if not progress:
+            FAIL(f"Pushed nothing this pass, {len(todo)} image(s) still queued")
+            break
 
 def dockerImgExist(localId):
     # check if we have the docker local/remote images 

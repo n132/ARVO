@@ -27,6 +27,8 @@ fxTest.py
 *arvo.egg-info*
 FalsePositives.md
 *.db
+*.db-shm
+*.db-wal
 diff
 eval_*.py
 Diffs
