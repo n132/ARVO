@@ -174,8 +174,16 @@ class GitTool():
             res = " ".join(res.decode().split('\n')[1].split("|")[2].strip(" ").split(" ")[:3])
             date_obj = datetime.strptime(res, "%Y-%m-%d %H:%M:%S %z")
             return int(date_obj.timestamp())
+    def ensure(self,commit):
+        if self.type != 'git':
+            return True
+        with open('/dev/null','w') as f:
+            if check_call(['git','cat-file','-e',commit],self.repo,stdout=f,stderr=f,verbose=False):
+                return True
+            return check_call(['git','fetch','-q','origin',commit],self.repo,stdout=f,stderr=f,verbose=False)
     def reset(self,commit):
         if self.type == 'git':
+            self.ensure(commit)
             cmd = ['git','reset','--hard', commit]
             with open('/dev/null','w') as f:
                 return check_call(cmd,self.repo,stdout=f)
@@ -202,6 +210,8 @@ class GitTool():
         """
         # TODO hg/svn: timestamp support
         if isinstance(commit1,str) and isinstance(commit2,str):
+            self.ensure(commit1)
+            self.ensure(commit2)
             t1 = self.timestamp(commit1)
             t2 = self.timestamp(commit2)
             if t1 == False or t2 == False or t1==None or t2==None:
