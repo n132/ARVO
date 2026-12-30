@@ -408,6 +408,8 @@ def fixBuildScript(file,pname):
         dft.insertLineBefore(line,"sed -n -i '/#starting corpuses/q;p' $SRC/libreoffice/bin/oss-fuzz-build.sh")
         dft.insertLineBefore(line,r"sed -n -i '/pushd instdir\/program/q;p' $SRC/libreoffice/bin/oss-fuzz-build.sh")
         dft.insertLineBefore(line,'echo "pushd instdir/program && mv *fuzzer $OUT" >> $SRC/libreoffice/bin/oss-fuzz-build.sh')
+    elif pname == 'grok':
+        dft.replace(r'^cmake \.\.', 'cmake .. -DBUILD_TESTING=OFF', flags=re.MULTILINE)
     elif pname == 'jbig2dec':
         dft.replace('unzip.*','exit 0')
     elif pname == 'dlplibs':
