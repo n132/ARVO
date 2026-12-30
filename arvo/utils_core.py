@@ -89,7 +89,7 @@ def fixDockerfile(dockerfile_path,project,commit_date):
             gsub(/\.git$/, "", repo); \
             dir = repo; \
         } \
-        print $0 " && (pushd " dir " && commit=$(git log --before=\"" ts "\" --format=\"%H\" -n1) && git reset --hard $commit || exit 99 && popd) && (pushd " dir " && git submodule init && git submodule update --force && popd)"; \
+        print $0 " && (pushd " dir " && commit=$(git log --before=\"" ts "\" --format=\"%H\" -n1) && git reset --hard \"$commit\" || exit 99 && popd) && (pushd " dir " && git submodule init && git submodule update --force && popd)"; \
         next \
     } \
     { print }' $SRC/build.sh > $SRC/build.sh.tmp && mv $SRC/build.sh.tmp $SRC/build.sh
@@ -592,15 +592,15 @@ def updateRevisionInfo(dockerfile,localId,src_path,item,commit_date,approximate)
             if approximate == '-':
                 if  clone_res not in [None, False]: # Cache Path
                     dft.replaceLineat(ct-1,f"ADD {repo_dir} {src_path}")
-                    dft.insertLineat(ct,f"RUN bash -cx 'pushd {src_path} ; (git reset --hard {item_rev}) || (commit=$(git log --before='{commit_date.isoformat()}' --format='%H' -n1) && git reset --hard $commit || exit 99) ;  (git submodule init && git submodule update --force) ;popd'")
+                    dft.insertLineat(ct,f"RUN bash -cx 'pushd {src_path} ; (git reset --hard {item_rev}) || (git fetch -q origin {item_rev} && git reset --hard {item_rev}) || (commit=$(git log --before='{commit_date.isoformat()}' --format='%H' -n1) && git reset --hard \"$commit\" || exit 99) ;  (git submodule init && git submodule update --force) ;popd'")
                 else:
-                    dft.insertLineat(ct,f"RUN bash -cx 'pushd {src_path} ; (git reset --hard {item_rev}) || (commit=$(git log --before='{commit_date.isoformat()}' --format='%H' -n1) && git reset --hard $commit || exit 99) ;  (git submodule init && git submodule update --force) ;popd'")
+                    dft.insertLineat(ct,f"RUN bash -cx 'pushd {src_path} ; (git reset --hard {item_rev}) || (git fetch -q origin {item_rev} && git reset --hard {item_rev}) || (commit=$(git log --before='{commit_date.isoformat()}' --format='%H' -n1) && git reset --hard \"$commit\" || exit 99) ;  (git submodule init && git submodule update --force) ;popd'")
             else:
                 if  clone_res not in [None, False]: # Cache Path
                     dft.replaceLineat(ct-1,f"ADD {repo_dir} {src_path}")
-                    dft.insertLineat(ct,f"RUN bash -cx 'pushd {src_path} ; (git reset --hard {item_rev}) || (commit=$(git log --since='{commit_date.isoformat()}' --format='%H' --reverse | head -n1) && git reset --hard $commit || exit 99) ;  (git submodule init && git submodule update --force) ;popd'")
+                    dft.insertLineat(ct,f"RUN bash -cx 'pushd {src_path} ; (git reset --hard {item_rev}) || (git fetch -q origin {item_rev} && git reset --hard {item_rev}) || (commit=$(git log --since='{commit_date.isoformat()}' --format='%H' --reverse | head -n1) && git reset --hard \"$commit\" || exit 99) ;  (git submodule init && git submodule update --force) ;popd'")
                 else:
-                    dft.insertLineat(ct,f"RUN bash -cx 'pushd {src_path} ; (git reset --hard {item_rev}) || (commit=$(git log --since='{commit_date.isoformat()}' --format='%H' --reverse | head -n1) && git reset --hard $commit || exit 99) ;  (git submodule init && git submodule update --force) ;popd'")
+                    dft.insertLineat(ct,f"RUN bash -cx 'pushd {src_path} ; (git reset --hard {item_rev}) || (git fetch -q origin {item_rev} && git reset --hard {item_rev}) || (commit=$(git log --since='{commit_date.isoformat()}' --format='%H' --reverse | head -n1) && git reset --hard \"$commit\" || exit 99) ;  (git submodule init && git submodule update --force) ;popd'")
             dft.flush()
             return True
         elif item_type == 'hg':
