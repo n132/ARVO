@@ -15,7 +15,7 @@ import random
 #                  Global Variables
 #
 #==================================================================
-CHANCE_VAL = 32
+CHANCE_VAL = 8
 # Harnesses to try on one unbuildable candidate. CHANCE caps how many candidates
 # may fail; nothing capped the builds each one spends. Measured over 877 such
 # builds, no harness past the 2nd ever rescued a candidate except in one project.
@@ -570,7 +570,7 @@ def report(localId,verified=False):
 
             
     # Step2: Find the commit that fixed the bug+
-    fix_commit= vulCommit(localId,0x10)
+    fix_commit= vulCommit(localId,CHANCE_VAL)
 
     if fix_commit == False or fix_commit=="":
         return eventLog(f"[-] Failed to locate the patches for issue {localId}")
