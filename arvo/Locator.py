@@ -85,7 +85,7 @@ def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule
 
     # Step3: Try to build/compile the fuzz target
     # We dont need verifyFix=True since we are sure we can checkout the mainComponent
-    build_res = build_from_srcmap(cts,issue,ForceNoErrDump=OSS_ERR / f"{localId}_Compile_{commit}.log",oss_fuzz_commit=oss_fuzz_commit,custom_script=submodule_tracker)
+    build_res = build_from_srcmap(cts,issue,log_tag=commit,oss_fuzz_commit=oss_fuzz_commit,custom_script=submodule_tracker)
     # The contemporaneous harness may predate the project's build-system change.
     # Retry with later ones, newest first, since a fix always postdates the break.
     if build_res == False and not oss_fuzz_commit:
@@ -93,7 +93,7 @@ def checkBuild(commit,localId,pname,poc,tag=None,oss_fuzz_commit=False,submodule
         for rev in harnessCandidates(issue['project'],str2date(ts[0]),str2date(ts[-1]))[:MAX_HARNESS_RETRY]:
             if tag:
                 dichotomy_log(localId,f"[!] [{commit}]: retry harness {rev[:9]}",tag)
-            build_res = build_from_srcmap(cts,issue,ForceNoErrDump=OSS_ERR / f"{localId}_Compile_{commit}_{rev[:8]}.log",oss_fuzz_commit=rev,custom_script=submodule_tracker)
+            build_res = build_from_srcmap(cts,issue,log_tag=f"{commit}_{rev[:8]}",oss_fuzz_commit=rev,custom_script=submodule_tracker)
             if build_res == True:
                 break
     if not poc: # Build only mode

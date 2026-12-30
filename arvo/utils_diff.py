@@ -173,7 +173,7 @@ def ccBuild(localId,poc,tag,patches):
     # Step3: Try to build/compile the fuzz target
     # We dont need verifyFix=True since we are sure we can checkout the mainComponent
 
-    build_res = build_from_srcmap(cts,issue,ForceNoErrDump=True,patches=patches)
+    build_res = build_from_srcmap(cts,issue,no_compile_log=True,patches=patches)
     
     if build_res == True:
         # Step4: Verify and return

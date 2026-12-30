@@ -80,7 +80,7 @@ def reproducerPrepareOssFuzz(project_name,commit_date):
         eventLog(f"[-] reproducerPrepareOssFuzz {project_name}: Fail to locate the project")
         return leaveRet(False,tmp_dir)
     return (tmp_dir, proj_dir)
-def build_from_srcmap(srcmap,issue,replace_dep=None,save_img=False,verifyFix=False,ForceNoErrDump=False,patches=None,oss_fuzz_commit=False,custom_script=[]):
+def build_from_srcmap(srcmap,issue,replace_dep=None,save_img=False,verifyFix=False,log_tag=None,no_compile_log=False,patches=None,oss_fuzz_commit=False,custom_script=[]):
     # Get Basic Information
     fuzzer_info = issue['job_type'].split("_")
     engine      = fuzzer_info[0]
@@ -98,9 +98,9 @@ def build_from_srcmap(srcmap,issue,replace_dep=None,save_img=False,verifyFix=Fal
     return build_fuzzer_with_source(issue['issue']['localId'],issue['project'],
             srcmap,sanitizer,engine,arch,commit_date,replace_dep=replace_dep,
             save_img=save_img,verifyFix=verifyFix, 
-            ForceNoErrDump = ForceNoErrDump,patches=patches,oss_fuzz_commit=oss_fuzz_commit,custom_script=custom_script)
+            log_tag=log_tag,no_compile_log=no_compile_log,patches=patches,oss_fuzz_commit=oss_fuzz_commit,custom_script=custom_script)
 def build_fuzzer_with_source(localId,project_name,srcmap,sanitizer,engine,arch,commit_date,replace_dep=None,\
-    save_img=False,verifyFix=False,ForceNoErrDump = False,patches=None,oss_fuzz_commit=False,custom_script=[]):
+    save_img=False,verifyFix=False,log_tag=None,no_compile_log=False,patches=None,oss_fuzz_commit=False,custom_script=[]):
     # Build source_dir
         
     srcmap_items = json.loads(open(srcmap).read())
@@ -151,7 +151,7 @@ def build_fuzzer_with_source(localId,project_name,srcmap,sanitizer,engine,arch,c
         return leaveRet(False,[tmp_dir,source_dir])
 
     if "/src/xz" in sortedKey: # Edge case
-        ForceNoErrDump = True
+        no_compile_log = True
     
     # Handle Srcmap Info
     for x in sortedKey:
@@ -276,7 +276,7 @@ def build_fuzzer_with_source(localId,project_name,srcmap,sanitizer,engine,arch,c
                                 architecture=build_data.architecture,
                                 source_path= src,
                                 mount_path=Path("/src"),
-                                save_img=save_img,noDump=ForceNoErrDump,
+                                save_img=save_img,log_tag=log_tag,no_compile_log=no_compile_log,
                                 custom_script=custom_script)
     # we need sudo since the docker container root touched the folder
     if CLEAN_TMP: 
@@ -284,14 +284,13 @@ def build_fuzzer_with_source(localId,project_name,srcmap,sanitizer,engine,arch,c
     return leaveRet(result,tmp_dir)
 def build_fuzzers_impl(localId,project,project_dir,engine,
     sanitizer,architecture,source_path,
-    mount_path=None,save_img=False,noDump=False,custom_script=[]):
+    mount_path=None,save_img=False,log_tag=None,no_compile_log=False,custom_script=[]):
     global CONTAINER_ENV
     # Set the LogFile
-    if isinstance(noDump,Path):
-        logFile = noDump
-    else:
-        logFile = OSS_ERR / f"{localId}_Image.log"
-    INFO(f"[+] Check the output in file: {logFile}")
+    suffix      = f"_{log_tag}" if log_tag else ""
+    image_log   = OSS_ERR / f"{localId}_Image{suffix}.log"
+    compile_log = None if no_compile_log else OSS_ERR / f"{localId}_Compile{suffix}.log"
+    INFO(f"[+] Check the output in file: {image_log}")
 
     # Clean The WORK/OUT DIR
     project_out  = OSS_OUT  / str(localId) 
@@ -302,12 +301,12 @@ def build_fuzzers_impl(localId,project,project_dir,engine,
     project_work.mkdir()
     
     args = ['-t',f'gcr.io/oss-fuzz/{localId}','--file', str(project_dir/"Dockerfile"), str(project_dir)]
-    if not docker_build(args,logFile=logFile):
+    if not docker_build(args,logFile=image_log):
         return issue_record(project,localId,f"Failed to build DockerImage",retv=False)
     
     # Build Succeed, Try Compiling
-    if logFile and logFile.exists(): 
-        os.remove(str(logFile))
+    if image_log and image_log.exists(): 
+        os.remove(str(image_log))
     env = [
         'FUZZING_ENGINE=' + engine,
         'SANITIZER=' + sanitizer,
@@ -327,21 +326,15 @@ def build_fuzzers_impl(localId,project,project_dir,engine,
     command += custom_script
 
     
-    if isinstance(noDump,Path):
-        logFile = noDump
-        INFO(f"[+] Check the output in file: {logFile}")
-    elif noDump == False:
-        logFile = OSS_ERR / f"{localId}_Compile.log"
-        INFO(f"[+] Check the output in file: {logFile}")
-    else:
-        logFile = None
-    result = docker_run(command,logFile=logFile)
+    if compile_log:
+        INFO(f"[+] Check the output in file: {compile_log}")
+    result = docker_run(command,logFile=compile_log)
     if not result:
         FAIL('[-] Failed to Build Targets')
         return False
     else:
-        if logFile and logFile.exists() and str(logFile) != "/dev/null":
-            os.remove(str(logFile))
+        if compile_log and compile_log.exists() and str(compile_log) != "/dev/null":
+            os.remove(str(compile_log))
 
     if save_img:
         CONTAINER_ENV = [] # This is used to store the env
