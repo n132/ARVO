@@ -79,6 +79,7 @@ class GitTool():
         return self.repo
     def commitDate(self,commit):
         if self.type == 'git':
+            self.ensure(commit)
             res = execute(['git','show','-s','--format=%ci',commit],self.repo)
             if res !=False:
                 return timeTransfer(res.decode())
