@@ -136,6 +136,7 @@ class GitTool():
                 return False
     def comment(self,commit):
         if self.type == 'git':
+            self.ensure(commit)
             cmd = ['git', 'show', '--no-patch',  commit]
             res = execute(cmd,self.repo,stderr=open('/dev/null','w'),mute_log=True)
             if res == False:
@@ -148,6 +149,7 @@ class GitTool():
             return False
     def timestamp(self,commit):
         if self.type == 'git':
+            self.ensure(commit)
             cmd = ['git', 'show', '--no-patch', '--format=%ct', commit]
             res = execute(cmd,self.repo,stderr=open('/dev/null','w'),mute_log=True)
 
@@ -329,6 +331,7 @@ class GitTool():
             return False
     def showCommits(self,commits):
         tmp_file = tmpFile()
+        self.ensure(commits[-1])
         prev = self.prevCommit(commits[0])
         if not prev:
             return False
@@ -342,6 +345,8 @@ class GitTool():
             return tmp_file
         return False
     def showCommit(self,commit,tmp_file=None,rev=False):
+        if commit:
+            self.ensure(commit)
         # return the path of the diff file
         tmp_file = tmpFile() if not tmp_file else tmp_file
         if self.type == 'git':
@@ -379,6 +384,8 @@ class GitTool():
                 
         return True
     def prevCommit(self,commit=None):
+        if commit:
+            self.ensure(commit)
         # reutrn the previous commit hash
         tmp_file = tmpFile()
         if self.type == 'git':
